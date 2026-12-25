@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>互動人生財務與股票/房產/買車模擬器 (零依賴穩定版)</title>
+  <title>互動人生財務與股票/房產/買車模擬器 (現況接軌版)</title>
   <style>
     :root {
       --bg-main: #0b1120;
@@ -26,11 +26,7 @@
       --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -43,14 +39,13 @@
       overflow: hidden;
     }
 
-    /* App Shell: 100vh single screen on desktop */
     .app-shell {
       display: flex;
       flex-direction: column;
       height: 100vh;
       width: 100vw;
       padding: 10px 14px;
-      gap: 10px;
+      gap: 9px;
       overflow: hidden;
     }
 
@@ -64,7 +59,7 @@
       border-radius: var(--radius);
       padding: 8px 14px;
       flex-shrink: 0;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -88,24 +83,39 @@
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: #fff;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .brand-title { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .preset-btn:hover { border-color: var(--blue); color: #fff; }
+    .preset-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .preset-btn.active-amber { background: var(--amber); border-color: var(--amber); color: #451a03; }
 
     .pill-toggle {
       display: inline-flex;
@@ -120,31 +130,23 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
-    .pill-btn.active {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
-    }
-
-    .pill-btn.active-emerald {
-      background: var(--emerald);
-      color: #052e16;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
-    }
+    .pill-btn.active { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35); }
+    .pill-btn.active-emerald { background: var(--emerald); color: #052e16; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35); }
 
     /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
@@ -152,11 +154,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 9px 12px;
+      padding: 8px 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 3px;
+      gap: 2px;
       min-width: 0;
     }
 
@@ -179,7 +181,7 @@
     }
 
     .kpi-val {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.3px;
       white-space: nowrap;
@@ -188,7 +190,7 @@
     }
 
     .kpi-foot {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-dim);
       white-space: nowrap;
       overflow: hidden;
@@ -205,7 +207,7 @@
     .c-rose { color: var(--rose); }
     .c-pink { color: var(--pink); }
 
-    /* Main 2-Column Workspace */
+    /* Main Workspace */
     .workspace {
       display: flex;
       flex: 1;
@@ -215,7 +217,7 @@
 
     /* Left Sidebar */
     .sidebar {
-      width: 375px;
+      width: 390px;
       flex-shrink: 0;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -228,7 +230,7 @@
 
     .tab-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       padding: 5px;
@@ -240,8 +242,8 @@
       border: none;
       background: rgba(255, 255, 255, 0.03);
       color: var(--text-muted);
-      padding: 6px 4px;
-      font-size: 11.5px;
+      padding: 6px 3px;
+      font-size: 11px;
       font-weight: 600;
       border-radius: 6px;
       cursor: pointer;
@@ -250,15 +252,10 @@
       white-space: nowrap;
     }
 
-    .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-    }
-
-    .tab-btn.active {
-      background: var(--blue);
-      color: #fff;
-    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .tab-btn.active { background: var(--blue); color: #fff; }
+    .tab-btn.tab-zero { grid-column: span 2; }
+    .tab-btn.tab-zero.active { background: var(--emerald); color: #052e16; }
 
     .sidebar-body {
       flex: 1;
@@ -273,15 +270,8 @@
     .sidebar-body::-webkit-scrollbar-track { background: transparent; }
     .sidebar-body::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
 
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel { display: none; flex-direction: column; gap: 10px; }
+    .tab-panel.active { display: flex; }
 
     .control-box {
       background: var(--bg-panel);
@@ -290,7 +280,7 @@
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .box-header {
@@ -300,7 +290,7 @@
       font-size: 12px;
       font-weight: 700;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
+      padding-bottom: 5px;
       gap: 6px;
     }
 
@@ -319,25 +309,17 @@
     .badge-rose { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
     .badge-teal { background: rgba(20, 184, 166, 0.18); color: #5eead4; }
 
-    /* Sliders */
-    .slider-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    /* Sliders & Inputs */
+    .slider-row { display: flex; flex-direction: column; gap: 4px; }
     .slider-label {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
       color: var(--text-main);
+      gap: 6px;
     }
-
-    .slider-val {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
+    .slider-val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     input[type="range"] {
       -webkit-appearance: none;
@@ -361,7 +343,6 @@
       cursor: pointer;
       transition: transform 0.1s;
     }
-
     input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
     input[type="range"].emerald::-webkit-slider-thumb { background: var(--emerald); }
     input[type="range"].amber::-webkit-slider-thumb { background: var(--amber); }
@@ -370,12 +351,29 @@
     input[type="range"].cyan::-webkit-slider-thumb { background: var(--cyan); }
     input[type="range"].teal::-webkit-slider-thumb { background: var(--teal); }
 
-    .hint-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.4;
+    .num-input-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    .num-input-group:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2); }
+    .num-input {
+      width: 64px;
+      background: transparent;
+      border: none;
+      color: #f1f5f9;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: right;
+      outline: none;
+      font-variant-numeric: tabular-nums;
     }
 
+    .hint-note { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
     .info-box {
       background: rgba(30, 41, 59, 0.7);
       border: 1px solid var(--border-light);
@@ -383,9 +381,8 @@
       padding: 8px;
       font-size: 11px;
       color: #e2e8f0;
-      line-height: 1.5;
+      line-height: 1.45;
     }
-
     .alert-box {
       background: rgba(244, 63, 94, 0.12);
       border: 1px solid rgba(244, 63, 94, 0.35);
@@ -395,7 +392,6 @@
       color: #fecdd3;
       line-height: 1.45;
     }
-
     .success-box {
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.35);
@@ -406,7 +402,6 @@
       line-height: 1.45;
     }
 
-    /* Buttons & Grids */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -423,7 +418,6 @@
       transition: all 0.15s;
       text-align: center;
     }
-
     .btn:hover { border-color: var(--blue); background: #283548; }
     .btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
     .btn.active-emerald { background: var(--emerald); border-color: var(--emerald); color: #052e16; }
@@ -440,7 +434,6 @@
       user-select: none;
       gap: 8px;
     }
-
     .switch-row input[type="checkbox"] {
       width: 16px;
       height: 16px;
@@ -458,57 +451,18 @@
       border-radius: 6px;
       padding: 8px;
     }
-
     .summary-item-label { font-size: 10px; color: var(--text-muted); }
     .summary-item-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
 
-    .num-input-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 2px 6px;
-    }
-
-    .num-input-group:focus-within {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
-    }
-
-    .num-input {
-      width: 58px;
-      background: transparent;
-      border: none;
-      color: #f1f5f9;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: right;
-      outline: none;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-      margin-top: 4px;
-    }
-
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 4px; }
     .mini-table th {
       text-align: right;
       color: var(--text-muted);
       font-weight: 600;
       padding: 4px;
       border-bottom: 1px solid var(--border-light);
-      background: transparent;
-      position: static;
     }
-
-    .mini-table th:first-child,
-    .mini-table td:first-child { text-align: left; }
-
+    .mini-table th:first-child, .mini-table td:first-child { text-align: left; }
     .mini-table td {
       text-align: right;
       padding: 4px;
@@ -551,7 +505,6 @@
       min-width: 0;
       padding-bottom: 2px;
     }
-
     .milestone-strip::-webkit-scrollbar { height: 4px; }
     .milestone-strip::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
 
@@ -565,19 +518,9 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .ms-badge.warn { background: rgba(244, 63, 94, 0.2); border-color: var(--rose); color: #fda4af; }
 
-    .ms-badge.warn {
-      background: rgba(244, 63, 94, 0.2);
-      border-color: var(--rose);
-      color: #fda4af;
-    }
-
-    .stage-view-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .stage-view-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     /* Dual Chart Area */
     .charts-container {
@@ -599,7 +542,6 @@
       min-height: 0;
       overflow: hidden;
     }
-
     .chart-box.top-chart { flex: 56; }
     .chart-box.bottom-chart { flex: 44; }
 
@@ -624,25 +566,13 @@
       color: var(--text-muted);
       flex-wrap: wrap;
     }
-
     .legend-item { display: inline-flex; align-items: center; gap: 4px; }
     .legend-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
     .legend-dash { width: 14px; height: 0; border-top: 2px dashed var(--purple); display: inline-block; }
     .legend-line { width: 14px; height: 0; border-top: 2px solid #38bdf8; display: inline-block; }
 
-    .canvas-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-    }
-
-    .canvas-wrap canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-    }
+    .canvas-wrap { position: relative; flex: 1; min-height: 0; width: 100%; }
+    .canvas-wrap canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
     /* Floating Tooltip */
     .chart-tooltip {
@@ -656,10 +586,9 @@
       font-size: 11px;
       color: var(--text-main);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
-      min-width: 210px;
+      min-width: 220px;
       display: none;
     }
-
     .tt-title {
       font-weight: 700;
       font-size: 12px;
@@ -670,7 +599,6 @@
       justify-content: space-between;
       gap: 8px;
     }
-
     .tt-row {
       display: flex;
       justify-content: space-between;
@@ -688,7 +616,6 @@
       overflow: hidden;
       padding: 8px 10px;
     }
-
     .table-scroll {
       flex: 1;
       overflow: auto;
@@ -696,14 +623,12 @@
       border-radius: 8px;
       background: var(--bg-panel);
     }
-
     table.data-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 11.5px;
       font-variant-numeric: tabular-nums;
     }
-
     table.data-table thead th {
       position: sticky;
       top: 0;
@@ -716,37 +641,547 @@
       white-space: nowrap;
       z-index: 2;
     }
-
     table.data-table thead th:first-child { text-align: center; }
-
     table.data-table tbody td {
       padding: 6px 9px;
       text-align: right;
       border-bottom: 1px solid rgba(31, 41, 55, 0.7);
       white-space: nowrap;
     }
-
-    table.data-table tbody td:first-child {
-      text-align: center;
-      font-weight: 700;
-      color: #fff;
-    }
-
+    table.data-table tbody td:first-child { text-align: center; font-weight: 700; color: #fff; }
     table.data-table tbody tr:hover { background: rgba(59, 130, 246, 0.12); }
     table.data-table tbody tr.row-warn { background: rgba(244, 63, 94, 0.14); }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1080px) {
       html, body { overflow: auto; }
       .app-shell { height: auto; min-height: 100vh; overflow: visible; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .workspace { flex-direction: column; }
-      .sidebar { width: 100%; max-height: 560px; }
+      .sidebar { width: 100%; max-height: 600px; }
       .charts-container { height: 640px; }
       .table-container { height: 520px; }
+    }
+
+    /* Quick Wizard Overlay (快速問卷導引頁) */
+    .wizard-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: radial-gradient(circle at top center, rgba(16, 185, 129, 0.12), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.12), transparent 55%),
+                  var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .wizard-overlay.hidden { display: none; }
+
+    .wizard-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .wizard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wizard-skip-btn {
+      border: 1px solid var(--border-light);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .wizard-skip-btn:hover { border-color: var(--emerald); color: #fff; background: rgba(16, 185, 129, 0.18); }
+
+    .wizard-progress-wrap {
+      padding: 12px 20px 6px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wizard-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .wizard-progress-bar {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wizard-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--blue));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .wizard-dots {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .wizard-dot-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-dim);
+      padding: 5px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wizard-dot-btn:hover { border-color: var(--blue); color: var(--text-main); }
+    .wizard-dot-btn.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .wizard-dot-btn.done { border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; }
+
+    .wizard-body {
+      padding: 16px 22px 20px 22px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .wizard-step { display: none; flex-direction: column; gap: 14px; }
+    .wizard-step.active { display: flex; }
+
+    .wizard-q-title { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0.2px; }
+    .wizard-q-sub { font-size: 12.5px; color: var(--text-muted); margin-top: -8px; }
+
+    .w-field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .w-field {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .w-field label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .w-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .w-input-row:focus-within { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2); }
+    .w-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .w-unit { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+    .w-choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .w-choice-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .w-choice-card {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .w-choice-card:hover { border-color: var(--blue); background: rgba(59, 130, 246, 0.08); }
+    .w-choice-card.selected {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .w-choice-title { font-size: 13.5px; font-weight: 700; color: #fff; }
+    .w-choice-desc { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+    .w-branch-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wizard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+    .w-nav-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-input);
+      color: var(--text-main);
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .w-nav-btn:hover { border-color: var(--blue); color: #fff; }
+    .w-nav-btn.primary {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      border-color: var(--emerald);
+      color: #022c22;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .w-nav-btn.primary:hover { filter: brightness(1.08); }
+
+    @media (max-width: 640px) {
+      .w-field-grid, .w-choice-grid, .w-choice-grid-2 { grid-template-columns: 1fr; }
+      .wizard-dots { grid-template-columns: repeat(3, 1fr); }
+      .wizard-body { padding: 14px 16px; min-height: 280px; }
     }
   </style>
 </head>
 <body>
+  <!-- Quick Onboarding Questionnaire Page (快速問卷導引頁) -->
+  <div id="wizardOverlay" class="wizard-overlay">
+    <div class="wizard-card">
+      <div class="wizard-top">
+        <div class="brand">
+          <div class="brand-icon">¥</div>
+          <div>
+            <div class="brand-title">互動人生財務模擬器 — 快速問卷</div>
+            <div class="brand-sub">1 分鐘完成 6 題設定，自動產生 25～80 歲專屬財務藍圖</div>
+          </div>
+        </div>
+        <button type="button" class="wizard-skip-btn" onclick="closeWizard(false)">略過問卷・直接進入主儀表板 →</button>
+      </div>
+
+      <div class="wizard-progress-wrap">
+        <div class="wizard-progress-meta">
+          <span id="wStepLabel" style="font-weight:700; color:#6ee7b7;">第 1 / 6 題：基本資料與職涯</span>
+          <span id="wStepPct">17%</span>
+        </div>
+        <div class="wizard-progress-bar">
+          <div id="wProgressFill" class="wizard-progress-fill" style="width: 17%;"></div>
+        </div>
+        <div class="wizard-dots">
+          <button type="button" id="wDot-1" class="wizard-dot-btn active" onclick="wizardGoStep(1)">1.職涯</button>
+          <button type="button" id="wDot-2" class="wizard-dot-btn" onclick="wizardGoStep(2)">2.資產</button>
+          <button type="button" id="wDot-3" class="wizard-dot-btn" onclick="wizardGoStep(3)">3.房產</button>
+          <button type="button" id="wDot-4" class="wizard-dot-btn" onclick="wizardGoStep(4)">4.投資</button>
+          <button type="button" id="wDot-5" class="wizard-dot-btn" onclick="wizardGoStep(5)">5.育兒買車</button>
+          <button type="button" id="wDot-6" class="wizard-dot-btn" onclick="wizardGoStep(6)">6.生活費</button>
+        </div>
+      </div>
+
+      <div class="wizard-body">
+        <!-- Step 1: Basic & Career -->
+        <div id="wStep-1" class="wizard-step active">
+          <div class="wizard-q-title">Q1. 你的基本資料與職涯規劃？</div>
+          <div class="wizard-q-sub">模擬與通膨將從你的目前年紀開始推演至 80 歲。</div>
+          <div class="w-field-grid">
+            <div class="w-field">
+              <label for="w_startAge">目前幾歲？</label>
+              <div class="w-input-row">
+                <input type="number" id="w_startAge" class="w-input" min="20" max="65" step="1" value="25" />
+                <span class="w-unit">歲</span>
+              </div>
+            </div>
+            <div class="w-field">
+              <label for="w_startSalary">目前稅前年薪約多少？</label>
+              <div class="w-input-row">
+                <input type="number" id="w_startSalary" class="w-input" min="30" max="600" step="5" value="140" />
+                <span class="w-unit">萬 / 年</span>
+              </div>
+            </div>
+          </div>
+          <div class="w-field">
+            <label for="w_retireAge">預計幾歲退休？</label>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="w-input-row" style="width:130px;">
+                <input type="number" id="w_retireAge" class="w-input" min="35" max="75" step="1" value="60" />
+                <span class="w-unit">歲</span>
+              </div>
+              <div class="grid-3" style="flex:1; min-width:180px;">
+                <button type="button" id="wRetire55" class="btn" onclick="wizardSetRetire(55)">55 歲早退</button>
+                <button type="button" id="wRetire60" class="btn active-amber" onclick="wizardSetRetire(60)">60 歲標準</button>
+                <button type="button" id="wRetire65" class="btn" onclick="wizardSetRetire(65)">65 歲屆退</button>
+              </div>
+            </div>
+          </div>
+          <div id="wSalaryCapHint" class="info-box">
+            💡 系統將自動套用年薪成長 5%、台灣累進所得稅，並將<strong>職涯年薪天花板自動設為目前年薪 × 2（280 萬 / 年）</strong>，進入主儀表板後可再微調。
+          </div>
+        </div>
+
+        <!-- Step 2: Current Financial Assets -->
+        <div id="wStep-2" class="wizard-step">
+          <div class="wizard-q-title">Q2. 目前手邊的金融資產有多少？</div>
+          <div class="wizard-q-sub">若剛出社會尚未累積資產，直接保留 0 萬即可繼續。</div>
+          <div class="w-field-grid">
+            <div class="w-field">
+              <label for="w_initStocks">目前股票 / ETF 總市值</label>
+              <div class="w-input-row">
+                <input type="number" id="w_initStocks" class="w-input" min="0" max="5000" step="10" value="0" style="color:#6ee7b7;" />
+                <span class="w-unit">萬</span>
+              </div>
+              <div class="hint-note">將從起點開始按設定報酬率複利滾存。</div>
+            </div>
+            <div class="w-field">
+              <label for="w_initCash">目前現金 / 定存 (可填負值=學貸/信貸)</label>
+              <div class="w-input-row">
+                <input type="number" id="w_initCash" class="w-input" min="-100" max="2000" step="5" value="0" style="color:#93c5fd;" />
+                <span class="w-unit">萬</span>
+              </div>
+              <div class="hint-note">若還有 30 萬學貸，可直接輸入 -30。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Housing & Property (Smart Branching) -->
+        <div id="wStep-3" class="wizard-step">
+          <div class="wizard-q-title">Q3. 你目前的「居住與房產」狀態？</div>
+          <div class="wizard-q-sub">選擇後將自動展開對應設定，並套用方案 2 屋齡階段降速模型。</div>
+          <div class="w-choice-grid">
+            <button type="button" id="wHouseOpt-own" class="w-choice-card" onclick="wizardSetHousing('own')">
+              <span class="w-choice-title">🏠 已經持有房地產</span>
+              <span class="w-choice-desc">自動免付房租、不重複購屋，連動剩餘房貸與屋齡。</span>
+            </button>
+            <button type="button" id="wHouseOpt-future" class="w-choice-card selected" onclick="wizardSetHousing('future')">
+              <span class="w-choice-title">🔑 租屋，未來打算買房</span>
+              <span class="w-choice-desc">以今日房價推算未來成交價，含買前租屋與 30 年房貸。</span>
+            </button>
+            <button type="button" id="wHouseOpt-rent" class="w-choice-card" onclick="wizardSetHousing('rent')">
+              <span class="w-choice-title">🏙️ 打算一輩子純租屋</span>
+              <span class="w-choice-desc">不買房、無房貸，月租金隨通膨緩步調整。</span>
+            </button>
+          </div>
+
+          <!-- Branch A: Already Own -->
+          <div id="wBranch-own" class="w-branch-box" style="display:none;">
+            <div class="w-field-grid">
+              <div class="w-field">
+                <label for="w_initHouseVal">現有房產大約市價</label>
+                <div class="w-input-row">
+                  <input type="number" id="w_initHouseVal" class="w-input" min="100" max="10000" step="50" value="1800" style="color:#fcd34d;" />
+                  <span class="w-unit">萬</span>
+                </div>
+              </div>
+              <div class="w-field">
+                <label for="w_initMortgage">剩餘房貸金額 (已繳清填 0)</label>
+                <div class="w-input-row">
+                  <input type="number" id="w_initMortgage" class="w-input" min="0" max="5000" step="10" value="900" style="color:#fda4af;" />
+                  <span class="w-unit">萬</span>
+                </div>
+              </div>
+              <div class="w-field">
+                <label for="w_initMortgageYears">剩餘貸款年數</label>
+                <div class="w-input-row">
+                  <input type="number" id="w_initMortgageYears" class="w-input" min="0" max="40" step="1" value="20" />
+                  <span class="w-unit">年</span>
+                </div>
+              </div>
+              <div class="w-field">
+                <label for="w_initHouseAge">目前平均屋齡</label>
+                <div class="w-input-row">
+                  <input type="number" id="w_initHouseAge" class="w-input" min="0" max="50" step="1" value="8" />
+                  <span class="w-unit">年</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branch B: Future Buy -->
+          <div id="wBranch-future" class="w-branch-box">
+            <div class="w-field-grid">
+              <div class="w-field">
+                <label for="w_buyAge">預計幾歲買房？</label>
+                <div class="w-input-row">
+                  <input type="number" id="w_buyAge" class="w-input" min="21" max="65" step="1" value="32" />
+                  <span class="w-unit">歲</span>
+                </div>
+              </div>
+              <div class="w-field">
+                <label for="w_housePrice">目標「今日房價」約多少？</label>
+                <div class="w-input-row">
+                  <input type="number" id="w_housePrice" class="w-input" min="500" max="6000" step="100" value="1500" style="color:#fcd34d;" />
+                  <span class="w-unit">萬</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-field">
+              <label for="w_preMonthlyRent">買房前目前月租金 (住家裡可填 0)</label>
+              <div class="w-input-row" style="max-width:220px;">
+                <input type="number" id="w_preMonthlyRent" class="w-input" min="0" max="10" step="0.5" value="1.0" />
+                <span class="w-unit">萬 / 月</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branch C: Pure Rent -->
+          <div id="wBranch-rent" class="w-branch-box" style="display:none;">
+            <div class="w-field">
+              <label for="w_pureMonthlyRent">目前月租金大約多少？ (今日物價・隨通膨漲)</label>
+              <div class="w-input-row" style="max-width:220px;">
+                <input type="number" id="w_pureMonthlyRent" class="w-input" min="0.5" max="10" step="0.5" value="2.5" />
+                <span class="w-unit">萬 / 月</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Investment Habit -->
+        <div id="wStep-4" class="wizard-step">
+          <div class="wizard-q-title">Q4. 你的投資理財習慣是？</div>
+          <div class="wizard-q-sub">選擇你的長期理財方式，主圖會同步繪製「平行時空對照線」。</div>
+          <div class="w-choice-grid-2">
+            <button type="button" id="wInv-cash" class="w-choice-card" onclick="wizardSetInvest('cash')">
+              <span class="w-choice-title">🚫 不買股票（純定存 1.5%）</span>
+              <span class="w-choice-desc">關閉股票投資，資金全放銀行定存，觀察通膨對購買力的影響。</span>
+            </button>
+            <button type="button" id="wInv-conservative" class="w-choice-card" onclick="wizardSetInvest('conservative')">
+              <span class="w-choice-title">🛡️ 保守穩健（年化 5.0%）</span>
+              <span class="w-choice-desc">高股息 ETF、債券或平衡型配置，波動較低。</span>
+            </button>
+            <button type="button" id="wInv-index" class="w-choice-card selected" onclick="wizardSetInvest('index')">
+              <span class="w-choice-title">📈 指數投資（年化 7.0%・推薦）</span>
+              <span class="w-choice-desc">定期定額大盤市值型 ETF（如 0050 / VT / VOO）。</span>
+            </button>
+            <button type="button" id="wInv-aggressive" class="w-choice-card" onclick="wizardSetInvest('aggressive')">
+              <span class="w-choice-title">🚀 積極成長（年化 9.0%）</span>
+              <span class="w-choice-desc">科技股、美股納斯達克或積極成長型組合。</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 5: Children & Car -->
+        <div id="wStep-5" class="wizard-step">
+          <div class="wizard-q-title">Q5. 人生大筆開銷：小孩與買車計畫</div>
+          <div class="wizard-q-sub">育兒與換車費用皆會隨通膨率動態計算。</div>
+
+          <div class="w-field">
+            <label>預計有幾位小孩？</label>
+            <div class="grid-4">
+              <button type="button" id="wChild-0" class="btn active" onclick="wizardSetChildCount(0)">0 位 (頂客)</button>
+              <button type="button" id="wChild-1" class="btn" onclick="wizardSetChildCount(1)">1 位</button>
+              <button type="button" id="wChild-2" class="btn" onclick="wizardSetChildCount(2)">2 位</button>
+              <button type="button" id="wChild-3" class="btn" onclick="wizardSetChildCount(3)">3 位</button>
+            </div>
+            <div id="wChildSub" style="display:none; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); flex-direction:column; gap:8px;">
+              <div class="w-field-grid">
+                <div>
+                  <label for="w_firstChildAge" style="display:block; margin-bottom:4px;">第一胎出生時父母幾歲？</label>
+                  <div class="w-input-row">
+                    <input type="number" id="w_firstChildAge" class="w-input" min="20" max="50" step="1" value="32" />
+                    <span class="w-unit">歲</span>
+                  </div>
+                </div>
+                <div>
+                  <label style="display:block; margin-bottom:4px;">養育風格 (扶養至碩士24年)</label>
+                  <div class="grid-3">
+                    <button type="button" id="wTier-frugal" class="btn" onclick="wizardSetChildTier('frugal')">🌱 窮養</button>
+                    <button type="button" id="wTier-normal" class="btn active" onclick="wizardSetChildTier('normal')">🏡 正常</button>
+                    <button type="button" id="wTier-rich" class="btn" onclick="wizardSetChildTier('rich')">👑 富養</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-field">
+            <label>一生預計買車 / 換車幾次？ (預設 30/45/60 歲，含 15 年保養費)</label>
+            <div class="grid-4">
+              <button type="button" id="wCar-0" class="btn" onclick="wizardSetCarCount(0)">0 次</button>
+              <button type="button" id="wCar-1" class="btn" onclick="wizardSetCarCount(1)">1 次</button>
+              <button type="button" id="wCar-2" class="btn" onclick="wizardSetCarCount(2)">2 次</button>
+              <button type="button" id="wCar-3" class="btn active-teal" onclick="wizardSetCarCount(3)">3 次</button>
+            </div>
+            <div id="wCarSub" style="display:flex; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); flex-direction:column; gap:6px;">
+              <label>單次購車＋15年保養預算等級 (今日物價)</label>
+              <div class="grid-3">
+                <button type="button" id="wCarCost-180" class="btn" onclick="wizardSetCarCost(180)">經濟國產 180萬</button>
+                <button type="button" id="wCarCost-200" class="btn active-teal" onclick="wizardSetCarCost(200)">標準預算 200萬</button>
+                <button type="button" id="wCarCost-300" class="btn" onclick="wizardSetCarCost(300)">進口電動 300萬</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6: Monthly Expense & Ready -->
+        <div id="wStep-6" class="wizard-step">
+          <div class="wizard-q-title">Q6. 目前的日常開銷水準？</div>
+          <div class="wizard-q-sub">不含房租、房貸與育兒費，系統將按年通膨 2.5% 逐年推算。</div>
+
+          <div class="w-field">
+            <label for="w_monthlyExpense">每月基礎生活費大約多少？</label>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="w-input-row" style="width:150px;">
+                <input type="number" id="w_monthlyExpense" class="w-input" min="1" max="50" step="0.5" value="5.0" style="color:#fda4af;" />
+                <span class="w-unit">萬 / 月</span>
+              </div>
+              <div class="grid-3" style="flex:1; min-width:200px;">
+                <button type="button" id="wExp-3" class="btn" onclick="wizardSetMonthlyExp(3.0)">3.0 萬 (節省)</button>
+                <button type="button" id="wExp-5" class="btn active-rose" onclick="wizardSetMonthlyExp(5.0)">5.0 萬 (標準)</button>
+                <button type="button" id="wExp-8" class="btn" onclick="wizardSetMonthlyExp(8.0)">8.0 萬 (寬裕)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="wFinalSummary" class="success-box" style="line-height:1.6;">
+            正在彙整您的設定...
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-footer">
+        <button type="button" id="wBtnPrev" class="w-nav-btn" onclick="wizardPrev()" style="visibility:hidden;">← 上一題</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="wBtnNext" class="w-nav-btn primary" onclick="wizardNext()">下一題 →</button>
+          <button type="button" id="wBtnFinish" class="w-nav-btn primary" onclick="applyWizardAndEnter()" style="display:none;">🚀 產生我的人生財務藍圖</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Top Header -->
     <header class="top-header">
@@ -754,13 +1189,24 @@
         <div class="brand-icon">¥</div>
         <div>
           <div class="brand-title">互動人生財務與股票 / 房產 / 買車模擬器</div>
-          <div class="brand-sub">按月步進複利引擎 ・ 方案2屋齡降速 ・ 25–80歲 ・ 零依賴原生 Canvas</div>
+          <div class="brand-sub">現況資產接軌 ・ 按月複利引擎 ・ 方案2屋齡降速 ・ 零依賴原生 Canvas</div>
         </div>
       </div>
+
       <div class="header-actions">
+        <button type="button" class="preset-btn" style="border-color:var(--emerald); color:#6ee7b7; background:rgba(16,185,129,0.14);" onclick="openWizard()">📝 快速問卷</button>
+
+        <div class="preset-bar">
+          <button type="button" id="preset-regular" class="preset-btn" onclick="applyPreset('regular')">一般上班族 (25歲)</button>
+          <button type="button" id="preset-tech" class="preset-btn active" onclick="applyPreset('tech')">高薪科技業碩士 (25歲・預設)</button>
+          <button type="button" id="preset-midlife" class="preset-btn" onclick="applyPreset('midlife')">🌟 35歲有房有股中堅族</button>
+          <button type="button" id="preset-fire" class="preset-btn" onclick="applyPreset('fire')">頂尖外商 (25歲)</button>
+          <button type="button" id="preset-cashOnly" class="preset-btn" onclick="applyPreset('cashOnly')">都不買股定存族 (25歲)</button>
+        </div>
+
         <div class="pill-toggle" title="切換今日購買力（實質折現）或實際帳單金額（名目模式）">
           <button type="button" id="btnModeReal" class="pill-btn active-emerald" onclick="setRealMode(true)">● 今日購買力（實質折現）</button>
-          <button type="button" id="btnModeNominal" class="pill-btn" onclick="setRealMode(false)">實際帳單金額（名目模式）</button>
+          <button type="button" id="btnModeNominal" class="pill-btn" onclick="setRealMode(false)">實際帳單金額（房貸固定・開銷隨通膨）</button>
         </div>
       </div>
     </header>
@@ -778,8 +1224,8 @@
 
       <div class="kpi-card">
         <div class="kpi-head">
-          <span>80歲股票平行時空差距</span>
-          <span id="kpiStockDiffTag" class="kpi-tag">投資 vs 定存</span>
+          <span>買股 vs. 純定存財富差額</span>
+          <span id="kpiStockDiffTag" class="kpi-tag">平行時空</span>
         </div>
         <div id="kpiStockDiff" class="kpi-val c-purple">--</div>
         <div id="kpiStockDiffSub" class="kpi-foot">對照組 80 歲：--</div>
@@ -796,29 +1242,30 @@
 
       <div class="kpi-card">
         <div class="kpi-head">
-          <span>房貸固定月付 / 住房</span>
-          <span id="kpiHousingTag" class="kpi-tag">3.0% / 30年</span>
+          <span>房貸固定月付摘要</span>
+          <span id="kpiHousingTag" class="kpi-tag">3.0% 利率</span>
         </div>
         <div id="kpiHousingVal" class="kpi-val c-amber">--</div>
-        <div id="kpiHousingSub" class="kpi-foot">銀行實際固定月付</div>
+        <div id="kpiHousingSub" class="kpi-foot">現有 + 未來房貸明細</div>
       </div>
 
       <div class="kpi-card">
         <div class="kpi-head">
-          <span>流動現金安全診斷</span>
-          <span id="kpiHealthTag" class="kpi-tag">現金流檢核</span>
+          <span>80歲通膨購買力折損</span>
+          <span id="kpiInflTag" class="kpi-tag">通膨 2.5%</span>
         </div>
-        <div id="kpiHealth" class="kpi-val c-emerald">🟢 安全</div>
-        <div id="kpiHealthSub" class="kpi-foot">最低流動資產 --</div>
+        <div id="kpiInflVal" class="kpi-val c-rose">--</div>
+        <div id="kpiInflSub" class="kpi-foot">現金流健康：🟢 安全</div>
       </div>
     </section>
 
-    <!-- Main 2-Column Area -->
+    <!-- Main 2-Column Workspace -->
     <main class="workspace">
-      <!-- Left Scrollable Control Panel -->
+      <!-- Left Scrollable 7-Tab Control Panel (做法 A) -->
       <aside class="sidebar">
         <div class="tab-bar">
-          <button type="button" id="tabBtn-career" class="tab-btn active" onclick="switchTab('career')">1.職涯通膨</button>
+          <button type="button" id="tabBtn-current" class="tab-btn tab-zero active" onclick="switchTab('current')">0.現況起點</button>
+          <button type="button" id="tabBtn-career" class="tab-btn" onclick="switchTab('career')">1.職涯通膨</button>
           <button type="button" id="tabBtn-housing" class="tab-btn" onclick="switchTab('housing')">2.房租/房貸</button>
           <button type="button" id="tabBtn-stocks" class="tab-btn" onclick="switchTab('stocks')">3.股票投資</button>
           <button type="button" id="tabBtn-children" class="tab-btn" onclick="switchTab('children')">4.小孩開銷</button>
@@ -827,48 +1274,135 @@
         </div>
 
         <div class="sidebar-body" id="sidebarControls">
-          <!-- TAB 1: 職涯通膨 -->
-          <div id="tabPanel-career" class="tab-panel active">
+          <!-- TAB 0: 現況起點 (做法 A) -->
+          <div id="tabPanel-current" class="tab-panel active">
             <div class="control-box">
               <div class="box-header">
-                <span class="c-emerald">⚡ 一鍵人生劇本 (60歲退休・房價1500萬)</span>
+                <span class="c-emerald">📍 目前年紀與流動資產</span>
+                <span id="badgeSimSpan" class="badge badge-emerald">25 → 80歲 (55年)</span>
               </div>
-              <div class="grid-2">
-                <button type="button" class="btn" id="preset-regular" onclick="applyPreset('regular')">一般上班族 (22歲)</button>
-                <button type="button" class="btn active" id="preset-tech" onclick="applyPreset('tech')">高薪科技業 (碩士25歲)</button>
-                <button type="button" class="btn" id="preset-fire" onclick="applyPreset('fire')">頂尖外商 (碩士25歲)</button>
-                <button type="button" class="btn" id="preset-cashOnly" onclick="applyPreset('cashOnly')">都不買股定存族 (25歲)</button>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>目前年紀 (模擬與通膨起點 t=0)</span>
+                  <span id="val-startAge" class="slider-val c-cyan">25 歲</span>
+                </div>
+                <input type="range" id="startAge" class="cyan" min="20" max="65" step="1" value="25" />
+                <div class="hint-note">早於目前年紀的買房/買車事件將自動跳過；已出生子女自動接軌剩餘扶養年數。</div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>目前股票 / ETF 資產</span>
+                  <div class="num-input-group">
+                    <input type="number" id="inputInitStocks" class="num-input" min="0" max="5000" step="10" value="0" style="color:#6ee7b7;" />
+                    <span style="font-size:11px; color:var(--text-muted);">萬</span>
+                  </div>
+                </div>
+                <input type="range" id="initStocks" class="emerald" min="0" max="5000" step="10" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>目前現金 / 定存 (負值=學貸/信貸)</span>
+                  <div class="num-input-group">
+                    <input type="number" id="inputInitCash" class="num-input" min="-100" max="2000" step="5" value="0" style="color:#93c5fd;" />
+                    <span style="font-size:11px; color:var(--text-muted);">萬</span>
+                  </div>
+                </div>
+                <input type="range" id="initCash" min="-100" max="2000" step="5" value="0" />
               </div>
             </div>
 
             <div class="control-box">
               <div class="box-header">
-                <span class="c-cyan">💼 職涯起點與薪資曲線</span>
+                <span class="c-amber">🏠 目前不動產資產專區</span>
+                <span id="badgeInitHouseStage" class="badge badge-amber">尚未持有</span>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>現有不動產總市值</span>
+                  <div class="num-input-group">
+                    <input type="number" id="inputInitHouseVal" class="num-input" min="0" max="10000" step="50" value="0" style="color:#fcd34d;" />
+                    <span style="font-size:11px; color:var(--text-muted);">萬</span>
+                  </div>
+                </div>
+                <input type="range" id="initHouseVal" class="amber" min="0" max="10000" step="50" value="0" />
+              </div>
+
+              <div id="initHouseSubControls" style="display:none; flex-direction:column; gap:8px;">
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>剩餘房貸金額</span>
+                    <div class="num-input-group">
+                      <input type="number" id="inputInitMortgage" class="num-input" min="0" max="5000" step="10" value="0" style="color:#fda4af;" />
+                      <span style="font-size:11px; color:var(--text-muted);">萬</span>
+                    </div>
+                  </div>
+                  <input type="range" id="initMortgage" class="rose" min="0" max="5000" step="10" value="0" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>剩餘貸款年數</span>
+                    <span id="val-initMortgageYears" class="slider-val c-rose">0 年</span>
+                  </div>
+                  <input type="range" id="initMortgageYears" class="rose" min="0" max="40" step="1" value="0" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>現有房貸年利率</span>
+                    <span id="val-initMortgageRate" class="slider-val c-amber">2.2%</span>
+                  </div>
+                  <input type="range" id="initMortgageRate" class="amber" min="1.2" max="5.0" step="0.1" value="2.2" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>目前平均屋齡 (連動方案2降速)</span>
+                    <span id="val-initHouseAge" class="slider-val c-amber">5 年</span>
+                  </div>
+                  <input type="range" id="initHouseAge" class="amber" min="0" max="50" step="1" value="5" />
+                </div>
+              </div>
+
+              <div id="lblSmartHouseLink" class="info-box">
+                💡 尚未持有現有不動產，居住支出將依「2. 房租/房貸」設定執行。
+              </div>
+
+              <!-- 現況資產摘要卡 -->
+              <div class="summary-card">
+                <div>
+                  <div class="summary-item-label">目前總淨資產 (含房產淨值)</div>
+                  <div id="lblCurrentNetWorth" class="summary-item-val c-emerald">0 萬</div>
+                </div>
+                <div>
+                  <div class="summary-item-label">現有房貸固定月付</div>
+                  <div id="lblCurrentMortMonthly" class="summary-item-val c-amber">0.00 萬 / 月</div>
+                </div>
+                <div style="grid-column: 1 / -1; border-top:1px solid var(--border); padding-top:5px; font-size:11px; color:var(--text-muted);">
+                  現有不動產淨值：<strong id="lblCurrentHouseEquity" class="c-amber">0 萬</strong> ｜ <strong id="lblCurrentHouseStageDesc" class="c-cyan">尚未持有不動產</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 1: 職涯通膨 -->
+          <div id="tabPanel-career" class="tab-panel">
+            <div class="control-box">
+              <div class="box-header">
+                <span class="c-cyan">💼 職涯薪資曲線與退休</span>
                 <span id="badgeWorkYears" class="badge">工作 35 年</span>
               </div>
 
               <div class="slider-row">
                 <div class="slider-label">
-                  <span>開始工作年齡</span>
-                  <span id="val-startAge" class="slider-val c-cyan">25 歲</span>
-                </div>
-                <input type="range" id="startAge" class="cyan" min="18" max="35" step="1" value="25" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>初始資金 (含學貸負值)</span>
-                  <span id="val-initFunds" class="slider-val c-emerald">0 萬</span>
-                </div>
-                <input type="range" id="initFunds" class="emerald" min="-100" max="300" step="5" value="0" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>起始年薪 (稅前)</span>
+                  <span>起始 / 目前年薪 (稅前)</span>
                   <span id="val-startSalary" class="slider-val c-emerald">150 萬 / 年</span>
                 </div>
-                <input type="range" id="startSalary" class="emerald" min="30" max="500" step="10" value="150" />
+                <input type="range" id="startSalary" class="emerald" min="30" max="600" step="10" value="150" />
               </div>
 
               <div class="slider-row">
@@ -876,7 +1410,7 @@
                   <span>年薪成長率</span>
                   <span id="val-salaryGrowth" class="slider-val c-blue">5.0%</span>
                 </div>
-                <input type="range" id="salaryGrowth" min="0" max="20" step="0.5" value="5" />
+                <input type="range" id="salaryGrowth" min="0" max="20" step="0.5" value="5.0" />
               </div>
 
               <div class="slider-row">
@@ -885,7 +1419,7 @@
                   <span id="val-salaryCap" class="slider-val c-cyan">300 萬 / 年</span>
                 </div>
                 <input type="range" id="salaryCap" class="cyan" min="100" max="1500" step="10" value="300" />
-                <div class="hint-note">方式B：撞到名目天花板後不再隨通膨調升（實質薪資隨通膨緩降）。</div>
+                <div class="hint-note">方式B：撞到名目天花板後不再隨通膨調升。</div>
               </div>
 
               <div class="slider-row">
@@ -906,7 +1440,7 @@
               </div>
 
               <label class="switch-row" style="padding-top:6px; border-top:1px solid var(--border);">
-                <span>台灣綜合所得稅累進稅率 (級距隨通膨調整)</span>
+                <span>台灣綜合所得稅累進稅率 (級距隨通膨連動)</span>
                 <input type="checkbox" id="applyTax" checked />
               </label>
             </div>
@@ -914,39 +1448,32 @@
 
           <!-- TAB 2: 房租/房貸 -->
           <div id="tabPanel-housing" class="tab-panel">
-            <div class="control-box">
+            <!-- State A: 已經持有房地產 (互斥鎖定狀態卡) -->
+            <div id="boxAlreadyOwnHouse" class="success-box" style="display:none; padding:10px; border-width:1.5px;">
+              <div style="font-size:13px; font-weight:800; color:#6ee7b7; margin-bottom:4px;">✅ 已經持有房地產（已自動鎖定）</div>
+              <div style="color:#d1fae5; line-height:1.5;">
+                已偵測到「0. 現況起點」持有房產：系統自動鎖定<strong>免付房租、不重複購屋（不考慮第二戶）</strong>。下方「房價年化增值率」與「方案 2 屋齡降速規則」將直接套用於您的現有房產。
+              </div>
+            </div>
+
+            <!-- State B: 目前無房 (未來買房 vs 純租屋) -->
+            <div id="boxNoHouseModeSwitch" class="control-box">
               <div class="box-header">
-                <span class="c-amber">🏠 居住策略選擇</span>
+                <span class="c-amber">🏠 目前無房：居住與購屋模式</span>
               </div>
               <div class="grid-2">
-                <button type="button" id="btnHouseRent" class="btn" onclick="setHousingMode('rent')">純租屋模式</button>
-                <button type="button" id="btnHouseMortgage" class="btn active-amber" onclick="setHousingMode('mortgage')">買房房貸模式</button>
+                <button type="button" id="btnHouseMortgage" class="btn active-amber" onclick="setHousingMode('mortgage')">🏠 未來買房</button>
+                <button type="button" id="btnHouseRent" class="btn" onclick="setHousingMode('rent')">🔑 純租屋模式</button>
               </div>
+              <div class="hint-note">若於「0. 現況起點」輸入現有不動產，此處將自動切換為「已經持有房地產」並免付房租。</div>
             </div>
 
             <!-- Pure Rent Section -->
             <div id="sectionPureRent" class="control-box" style="display:none;">
               <div class="box-header">
-                <span class="c-purple">🔑 純租屋時間區間</span>
-                <span id="badgePureRentDur" class="badge">共 56 年</span>
+                <span class="c-purple">🔑 純租屋參數</span>
+                <span id="badgePureRentDur" class="badge">25–80歲</span>
               </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>開始租屋年齡</span>
-                  <span id="val-pureRentStartAge" class="slider-val c-purple">25 歲</span>
-                </div>
-                <input type="range" id="pureRentStartAge" class="purple" min="18" max="80" step="1" value="25" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>結束租屋年齡</span>
-                  <span id="val-pureRentEndAge" class="slider-val c-purple">80 歲</span>
-                </div>
-                <input type="range" id="pureRentEndAge" class="purple" min="18" max="80" step="1" value="80" />
-              </div>
-
               <div class="slider-row">
                 <div class="slider-label">
                   <span>月租金 (今日物價・隨通膨漲)</span>
@@ -956,22 +1483,13 @@
               </div>
             </div>
 
-            <!-- Buy House Section -->
+            <!-- Future Buy House Section -->
             <div id="sectionMortgage" style="display:flex; flex-direction:column; gap:10px;">
-              <div class="control-box">
+              <div id="boxPreRent" class="control-box">
                 <div class="box-header">
                   <span class="c-purple">階段一：買房前租屋</span>
                   <span id="badgePreRentDur" class="badge">25–31歲 (7年)</span>
                 </div>
-
-                <div class="slider-row">
-                  <div class="slider-label">
-                    <span>買房前開始租屋年齡</span>
-                    <span id="val-preRentStartAge" class="slider-val c-purple">25 歲</span>
-                  </div>
-                  <input type="range" id="preRentStartAge" class="purple" min="18" max="60" step="1" value="25" />
-                </div>
-
                 <div class="slider-row">
                   <div class="slider-label">
                     <span>買房前月租金 (今日物價)</span>
@@ -983,7 +1501,7 @@
 
               <div class="control-box">
                 <div class="box-header">
-                  <span class="c-amber">階段二：買房與房貸 (方式A)</span>
+                  <span class="c-amber">階段二：未來買房與房貸 (方式A)</span>
                   <span id="badgeMortSpan" class="badge badge-amber">32–61歲</span>
                 </div>
 
@@ -992,7 +1510,10 @@
                     <span>買入房子年齡</span>
                     <span id="val-buyAge" class="slider-val c-amber">32 歲</span>
                   </div>
-                  <input type="range" id="buyAge" class="amber" min="20" max="60" step="1" value="32" />
+                  <input type="range" id="buyAge" class="amber" min="20" max="65" step="1" value="32" />
+                  <div id="lblBuyAgeSkipped" class="alert-box" style="display:none;">
+                    ⏭️ 買入年齡小於等於目前年紀，此筆未來買房事件將自動跳過不扣款。
+                  </div>
                 </div>
 
                 <div class="slider-row">
@@ -1013,14 +1534,6 @@
 
                 <div class="slider-row">
                   <div class="slider-label">
-                    <span>房貸年利率</span>
-                    <span id="val-mortgageRate" class="slider-val c-amber">3.0%</span>
-                  </div>
-                  <input type="range" id="mortgageRate" class="amber" min="1.5" max="5.0" step="0.1" value="3.0" />
-                </div>
-
-                <div class="slider-row">
-                  <div class="slider-label">
                     <span>貸款年限</span>
                     <span id="val-mortgageYears" class="slider-val c-amber">30 年</span>
                   </div>
@@ -1031,26 +1544,18 @@
                   </div>
                 </div>
 
-                <div class="slider-row">
-                  <div class="slider-label">
-                    <span>新屋年化增值率 (買前與前15年)</span>
-                    <span id="val-houseAppreciation" class="slider-val c-emerald">3.5%</span>
-                  </div>
-                  <input type="range" id="houseAppreciation" class="emerald" min="0" max="8" step="0.5" value="3.5" />
-                </div>
-
-                <!-- 買房當下房價上漲推算明細卡 -->
+                <!-- 買房當下房價上漲推算卡 -->
                 <div class="summary-card" style="gap: 8px 10px; padding: 9px 10px;">
                   <div style="grid-column: 1 / -1; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:5px;">
                     <span style="font-size:11px; font-weight:700; color:#fcd34d;">📊 買房當下房價上漲推算</span>
-                    <span id="lblHouseWaitYears" class="badge badge-amber">等待 7 年 (25→32歲)</span>
+                    <span id="lblHouseWaitYears" class="badge badge-amber">等待 7 年</span>
                   </div>
                   <div>
-                    <div id="lblHouseTodayTitle" class="summary-item-label">今日基準房價 (25歲)</div>
+                    <div id="lblHouseTodayTitle" class="summary-item-label">今日基準房價</div>
                     <div id="lblHouseTodayVal" class="summary-item-val" style="color:#e2e8f0;">1,500 萬</div>
                   </div>
                   <div>
-                    <div id="lblHouseGainPct" class="summary-item-label">期間上漲金額 (+27.2%)</div>
+                    <div id="lblHouseGainPct" class="summary-item-label">期間上漲金額</div>
                     <div id="lblHouseGainVal" class="summary-item-val c-rose">+408 萬</div>
                   </div>
                   <div>
@@ -1058,34 +1563,51 @@
                     <div id="lblHouseFutureVal" class="summary-item-val c-amber">1,908 萬</div>
                   </div>
                   <div>
-                    <div id="lblHouseDownTitle" class="summary-item-label">32歲需備頭期款 (20%)</div>
+                    <div id="lblHouseDownTitle" class="summary-item-label">需備頭期款 (20%)</div>
                     <div id="lblHouseDownVal" class="summary-item-val c-cyan">382 萬</div>
                   </div>
-                  <div id="lblHouseFormulaNote" style="grid-column: 1 / -1; font-size:10.5px; color:var(--text-muted); border-top:1px solid var(--border); padding-top:5px; line-height:1.45;">
+                  <div id="lblHouseFormulaNote" style="grid-column: 1 / -1; font-size:10.5px; color:var(--text-muted); border-top:1px solid var(--border); padding-top:5px;">
                     貸款 1,527 萬 (3.0%/30年)｜每月固定本息約 6.44 萬
                   </div>
                 </div>
+              </div>
+            </div>
 
-                <!-- 方案 2：屋齡階段降速法 -->
-                <div class="info-box" style="border-color: rgba(245, 158, 11, 0.4);">
-                  <label class="switch-row" style="margin-bottom:5px;">
-                    <span style="font-weight:700; color:#fcd34d;">🏚️ 方案 2：屋齡階段降速法</span>
-                    <input type="checkbox" id="houseAgingSlowdown" checked />
-                  </label>
-                  <div id="lblAgingDetail" class="hint-note" style="color:#cbd5e1;">
-                    • 持有 1~15 年：新屋增值 +3.5%/年<br>
-                    • 持有 16~30 年：中古保值 (跟隨通膨 +2.5%)<br>
-                    • 持有 31 年起 (62歲~)：老屋凍漲 0%
-                  </div>
-                  <div id="lblAgingCompare" style="margin-top:6px; padding-top:5px; border-top:1px solid var(--border-light); font-size:11px; color:#a7f3d0;">
-                    計算中...
-                  </div>
+            <!-- 共通房市參數與方案 2 屋齡降速 -->
+            <div class="control-box">
+              <div class="box-header">
+                <span class="c-emerald">🏚️ 房價增值與方案 2 屋齡降速</span>
+              </div>
+
+              <div id="rowFutureMortRate" class="slider-row">
+                <div class="slider-label">
+                  <span>未來買房房貸年利率</span>
+                  <span id="val-mortgageRate" class="slider-val c-amber">3.0%</span>
                 </div>
+                <input type="range" id="mortgageRate" class="amber" min="1.5" max="5.0" step="0.1" value="3.0" />
+              </div>
 
-                <label class="switch-row">
-                  <span>退休時賣房變現轉入被動投資 (扣5%稅費)</span>
-                  <input type="checkbox" id="sellHouseAtRetire" />
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>房價年化增值率 (買前與屋齡0~15年)</span>
+                  <span id="val-houseAppreciation" class="slider-val c-emerald">3.5%</span>
+                </div>
+                <input type="range" id="houseAppreciation" class="emerald" min="0" max="8" step="0.5" value="3.5" />
+              </div>
+
+              <div class="info-box" style="border-color: rgba(245, 158, 11, 0.4);">
+                <label class="switch-row" style="margin-bottom:5px;">
+                  <span style="font-weight:700; color:#fcd34d;">啟用方案 2：屋齡階段降速法</span>
+                  <input type="checkbox" id="houseAgingSlowdown" checked />
                 </label>
+                <div id="lblAgingDetail" class="hint-note" style="color:#cbd5e1;">
+                  • 屋齡 0~15 年：新屋增值 +3.5%/年<br>
+                  • 屋齡 16~30 年：中古保值 (跟隨通膨 +2.5%)<br>
+                  • 屋齡 31 年起：老屋凍漲 0%
+                </div>
+                <div id="lblAgingCompare" style="margin-top:6px; padding-top:5px; border-top:1px solid var(--border-light); font-size:11px; color:#a7f3d0;">
+                  計算中...
+                </div>
               </div>
             </div>
           </div>
@@ -1100,47 +1622,20 @@
                 <button type="button" id="btnStockOn" class="btn active-emerald" onclick="setStockEnabled(true)">📈 開啟股票 / ETF 投資</button>
                 <button type="button" id="btnStockOff" class="btn" onclick="setStockEnabled(false)">🚫 取消股票投資（都不買股・純定存）</button>
               </div>
-              <div class="hint-note">主圖紫色虛線會自動繪製「另一種股票選擇」的平行時空淨資產曲線。</div>
+              <div class="hint-note">主圖紫色虛線會自動繪製「平行時空（另一種投資選擇）」的 80 歲淨資產對照曲線。</div>
             </div>
 
-            <div id="sectionStockOn" class="control-box">
+            <div class="control-box">
               <div class="box-header">
-                <span class="c-emerald">🚀 股票投資報酬參數</span>
+                <span class="c-emerald">🚀 報酬率與定存參數</span>
               </div>
 
               <div class="slider-row">
                 <div class="slider-label">
-                  <span>工作期年化總報酬率</span>
-                  <span id="val-stockReturnWork" class="slider-val c-emerald">8.5%</span>
+                  <span>股票預期年化總報酬率</span>
+                  <span id="val-stockReturn" class="slider-val c-emerald">7.0%</span>
                 </div>
-                <input type="range" id="stockReturnWork" class="emerald" min="2" max="15" step="0.5" value="8.5" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>退休期年化總報酬率</span>
-                  <span id="val-stockReturnRetire" class="slider-val c-blue">5.5%</span>
-                </div>
-                <input type="range" id="stockReturnRetire" min="2" max="12" step="0.5" value="5.5" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>退休期配息殖利率 (現金流估算)</span>
-                  <span id="val-stockDivYield" class="slider-val c-cyan">5.0%</span>
-                </div>
-                <input type="range" id="stockDivYield" class="cyan" min="1" max="10" step="0.5" value="5.0" />
-              </div>
-
-              <label class="switch-row" style="padding-top:6px; border-top:1px solid var(--border);">
-                <span>每 10 年股災回檔 -25% 壓力測試</span>
-                <input type="checkbox" id="crashStressTest" />
-              </label>
-            </div>
-
-            <div id="sectionStockOff" class="control-box" style="display:none;">
-              <div class="box-header">
-                <span class="c-rose">🏦 純現金定存參數</span>
+                <input type="range" id="stockReturn" class="emerald" min="2" max="15" step="0.5" value="7.0" />
               </div>
 
               <div class="slider-row">
@@ -1152,7 +1647,7 @@
               </div>
 
               <div id="lblRealRateAlert" class="alert-box">
-                ⚠️ 定存利率低於通膨率，實質購買力每年縮水中！
+                ⚠️ 定存利率低於通膨率，純定存購買力將逐年縮水！
               </div>
             </div>
           </div>
@@ -1172,7 +1667,7 @@
                 <button type="button" id="btnChild3" class="btn" onclick="setChildCount(3)">3 位</button>
               </div>
 
-              <div class="slider-label" style="margin-top:4px;"><span>養育等級 (自動套用今日物價年開銷)</span></div>
+              <div class="slider-label" style="margin-top:4px;"><span>養育等級 (今日物價)</span></div>
               <div class="grid-3">
                 <button type="button" id="btnTierFrugal" class="btn" onclick="setChildTier('frugal')">🌱 窮養</button>
                 <button type="button" id="btnTierNormal" class="btn active" onclick="setChildTier('normal')">🏡 正常養育</button>
@@ -1188,15 +1683,16 @@
 
             <div class="control-box">
               <div class="box-header">
-                <span class="c-amber">📅 育兒時間與自訂微調</span>
+                <span class="c-amber">📅 生子年齡與剩餘扶養接軌</span>
               </div>
 
               <div class="slider-row">
                 <div class="slider-label">
-                  <span>第一胎出生年齡</span>
+                  <span>第一胎出生時父母年齡</span>
                   <span id="val-firstChildAge" class="slider-val c-pink">32 歲</span>
                 </div>
-                <input type="range" id="firstChildAge" class="rose" min="22" max="50" step="1" value="32" />
+                <input type="range" id="firstChildAge" class="rose" min="20" max="50" step="1" value="32" />
+                <div id="lblChildAgeNote" class="hint-note">若設定小於目前年紀，系統將自動接軌計算剩餘扶養年數。</div>
               </div>
 
               <div class="slider-row">
@@ -1217,7 +1713,7 @@
 
               <div class="summary-card">
                 <div>
-                  <div class="summary-item-label">今日購買力總花費 (全部)</div>
+                  <div class="summary-item-label">未來剩餘總花費 (今日購買力)</div>
                   <div id="lblChildTotalToday" class="summary-item-val c-pink">0 萬</div>
                 </div>
                 <div>
@@ -1263,7 +1759,7 @@
 
             <div id="sectionCarAges" class="control-box">
               <div class="box-header">
-                <span class="c-teal">📅 各次買車年紀設定</span>
+                <span class="c-teal">📅 各次買車年紀設定 (早於目前年紀自動跳過)</span>
               </div>
 
               <div id="rowCarAge1" class="slider-row">
@@ -1296,7 +1792,7 @@
                   <thead>
                     <tr>
                       <th>次別 / 年紀</th>
-                      <th>今日物價</th>
+                      <th>狀態 / 今日物價</th>
                       <th>含通膨扣款</th>
                     </tr>
                   </thead>
@@ -1336,7 +1832,7 @@
 
               <div class="info-box" style="margin-top:2px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                  <strong class="c-amber">🎈 通膨生活費逐漸上升推算 (名目金額)</strong>
+                  <strong class="c-amber">🎈 通膨生活費逐年上升推算 (名目金額)</strong>
                   <span id="lblInflRiseRate" class="badge badge-amber">通膨 2.5%</span>
                 </div>
                 <table class="mini-table">
@@ -1354,7 +1850,7 @@
 
             <div class="control-box">
               <div class="box-header">
-                <span class="c-cyan">🩺 財務與通膨即時診斷</span>
+                <span class="c-cyan">🩺 綜合財務健康診斷</span>
               </div>
               <div id="diagLiquidityBox" class="success-box">🟢 流動現金安全：80歲前無資金缺口。</div>
               <div id="diagStockGapBox" class="info-box">計算中...</div>
@@ -1397,7 +1893,7 @@
           <!-- Bottom Canvas (~44% height) -->
           <div class="chart-box bottom-chart">
             <div class="chart-header">
-              <span>💸 年度現金流結構 (主動/被動收入 vs 各項支出與淨現金流)</span>
+              <span>💸 年度現金流結構 (收入 vs 各項支出 ＋ 淨現金流折線)</span>
               <div class="legend-row">
                 <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>稅後薪資</span>
                 <span class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>被動收益</span>
@@ -1406,6 +1902,7 @@
                 <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>房貸</span>
                 <span class="legend-item"><span class="legend-dot" style="background:#ec4899"></span>育兒</span>
                 <span class="legend-item"><span class="legend-dot" style="background:#14b8a6"></span>買車</span>
+                <span class="legend-item"><span class="legend-line" style="border-color:#fbbf24"></span>淨現金流</span>
               </div>
             </div>
             <div class="canvas-wrap">
@@ -1421,15 +1918,14 @@
               <thead>
                 <tr>
                   <th>年齡</th>
-                  <th>稅後薪資</th>
+                  <th>稅後年薪</th>
                   <th>被動收益</th>
                   <th>生活費</th>
-                  <th>房租</th>
-                  <th>房貸本息</th>
-                  <th>育兒開銷</th>
-                  <th>買車支出</th>
+                  <th>房租房貸</th>
+                  <th>小孩</th>
+                  <th>買車</th>
                   <th>當年淨現金流</th>
-                  <th>流動資產</th>
+                  <th>股票/流動</th>
                   <th>房產淨值</th>
                   <th>總淨資產</th>
                 </tr>
@@ -1454,54 +1950,55 @@
       // Global Application State
       const state = {
         realMode: true, // Default: 今日購買力（實質折現）
-        activeTab: 'career',
+        activeTab: 'current',
         stageView: 'charts',
 
-        // 1. Career & Inflation
+        // 0. Current Baseline (現況起點)
         startAge: 25,
-        initFunds: 0,
-        startSalary: 150,
+        initStocks: 0,
+        initCash: 0,
+        initHouseVal: 0,
+        initMortgage: 0,
+        initMortgageYears: 0,
+        initMortgageRate: 2.2,
+        initHouseAge: 5,
+
+        // 1. Career & Inflation
+        startSalary: 140,
         salaryGrowth: 5.0,
         salaryCap: 300,
         retireAge: 60,
         inflationRate: 2.5,
         applyTax: true,
 
-        // 2. Housing (Method A + Scheme 2 Aging Slowdown)
-        housingMode: 'mortgage', // 'rent' | 'mortgage'
-        pureRentStartAge: 25,
-        pureRentEndAge: 80,
+        // 2. Housing ('rent' | 'mortgage', auto-overridden when initHouseVal > 0)
+        housingMode: 'mortgage',
         pureMonthlyRent: 2.5,
-        preRentStartAge: 25,
         preMonthlyRent: 1.0,
         buyAge: 32,
-        housePrice: 1500, // Default fixed at 1,500 萬
+        housePrice: 1500,
         downPaymentPct: 20,
         mortgageRate: 3.0,
         mortgageYears: 30,
         houseAppreciation: 3.5,
-        houseAgingSlowdown: true, // Scheme 2 enabled by default
-        sellHouseAtRetire: false,
+        houseAgingSlowdown: true,
 
         // 3. Stocks
         stockEnabled: true,
-        stockReturnWork: 8.5,
-        stockReturnRetire: 5.5,
-        stockDivYield: 5.0,
-        crashStressTest: false,
+        stockReturn: 7.0,
         bankDepositRate: 1.5,
 
         // 4. Children
         childCount: 0,
-        childTier: 'normal', // 'frugal' | 'normal' | 'rich'
-        childEdu: 24,        // 22 | 24
+        childTier: 'normal',
+        childEdu: 24,
         firstChildAge: 32,
         childSpacing: 2,
         childAnnualCost: 25.0,
 
         // 5. Car Replacement
         carCount: 3,
-        carCost: 200, // 買車＋15年保養費 (今日物價)
+        carCost: 200,
         carAge1: 30,
         carAge2: 45,
         carAge3: 60,
@@ -1513,37 +2010,46 @@
 
       const PRESETS = {
         regular: {
-          startAge: 22, initFunds: 0, startSalary: 65, salaryGrowth: 5.0, salaryCap: 150, retireAge: 60, inflationRate: 2.5, applyTax: true,
-          housingMode: 'rent', pureRentStartAge: 22, pureRentEndAge: 80, pureMonthlyRent: 2.2,
-          preRentStartAge: 22, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true, sellHouseAtRetire: false,
-          stockEnabled: true, stockReturnWork: 8.0, stockReturnRetire: 5.5, stockDivYield: 5.0, crashStressTest: false, bankDepositRate: 1.5,
+          startAge: 25, initStocks: 0, initCash: 0, initHouseVal: 0, initMortgage: 0, initMortgageYears: 0, initMortgageRate: 2.2, initHouseAge: 5,
+          startSalary: 70, salaryGrowth: 5.0, salaryCap: 300, retireAge: 60, inflationRate: 2.5, applyTax: true,
+          housingMode: 'mortgage', pureMonthlyRent: 2.2, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true,
+          stockEnabled: true, stockReturn: 7.0, bankDepositRate: 1.5,
           childCount: 0, childTier: 'frugal', childEdu: 22, firstChildAge: 30, childSpacing: 2, childAnnualCost: 12.5,
           carCount: 2, carCost: 180, carAge1: 30, carAge2: 48, carAge3: 65,
           baseExpense: 48, retireExpenseRatio: 80
         },
         tech: {
-          startAge: 25, initFunds: 0, startSalary: 150, salaryGrowth: 5.0, salaryCap: 300, retireAge: 60, inflationRate: 2.5, applyTax: true,
-          housingMode: 'mortgage', pureRentStartAge: 25, pureRentEndAge: 80, pureMonthlyRent: 2.5,
-          preRentStartAge: 25, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true, sellHouseAtRetire: false,
-          stockEnabled: true, stockReturnWork: 8.5, stockReturnRetire: 5.5, stockDivYield: 5.0, crashStressTest: false, bankDepositRate: 1.5,
+          startAge: 25, initStocks: 0, initCash: 0, initHouseVal: 0, initMortgage: 0, initMortgageYears: 0, initMortgageRate: 2.2, initHouseAge: 5,
+          startSalary: 140, salaryGrowth: 5.0, salaryCap: 300, retireAge: 60, inflationRate: 2.5, applyTax: true,
+          housingMode: 'mortgage', pureMonthlyRent: 2.5, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true,
+          stockEnabled: true, stockReturn: 7.0, bankDepositRate: 1.5,
           childCount: 0, childTier: 'normal', childEdu: 24, firstChildAge: 32, childSpacing: 2, childAnnualCost: 25.0,
           carCount: 3, carCost: 200, carAge1: 30, carAge2: 45, carAge3: 60,
           baseExpense: 60, retireExpenseRatio: 80
         },
         fire: {
-          startAge: 25, initFunds: 0, startSalary: 280, salaryGrowth: 5.0, salaryCap: 500, retireAge: 60, inflationRate: 2.5, applyTax: true,
-          housingMode: 'mortgage', pureRentStartAge: 25, pureRentEndAge: 80, pureMonthlyRent: 3.5,
-          preRentStartAge: 25, preMonthlyRent: 1.0, buyAge: 30, housePrice: 1500, downPaymentPct: 25, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true, sellHouseAtRetire: false,
-          stockEnabled: true, stockReturnWork: 8.5, stockReturnRetire: 5.5, stockDivYield: 5.0, crashStressTest: false, bankDepositRate: 1.5,
+          startAge: 25, initStocks: 0, initCash: 0, initHouseVal: 0, initMortgage: 0, initMortgageYears: 0, initMortgageRate: 2.2, initHouseAge: 5,
+          startSalary: 200, salaryGrowth: 5.0, salaryCap: 500, retireAge: 60, inflationRate: 2.5, applyTax: true,
+          housingMode: 'mortgage', pureMonthlyRent: 3.5, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true,
+          stockEnabled: true, stockReturn: 7.0, bankDepositRate: 1.5,
           childCount: 0, childTier: 'rich', childEdu: 24, firstChildAge: 32, childSpacing: 2, childAnnualCost: 50.4,
           carCount: 3, carCost: 300, carAge1: 30, carAge2: 45, carAge3: 60,
-          baseExpense: 90, retireExpenseRatio: 80
+          baseExpense: 72, retireExpenseRatio: 80
+        },
+        midlife: {
+          startAge: 35, initStocks: 500, initCash: 100, initHouseVal: 1800, initMortgage: 900, initMortgageYears: 20, initMortgageRate: 2.2, initHouseAge: 8,
+          startSalary: 220, salaryGrowth: 5.0, salaryCap: 300, retireAge: 60, inflationRate: 2.5, applyTax: true,
+          housingMode: 'mortgage', pureMonthlyRent: 2.5, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true,
+          stockEnabled: true, stockReturn: 7.0, bankDepositRate: 1.5,
+          childCount: 1, childTier: 'normal', childEdu: 24, firstChildAge: 32, childSpacing: 2, childAnnualCost: 25.0,
+          carCount: 3, carCost: 200, carAge1: 30, carAge2: 45, carAge3: 60,
+          baseExpense: 60, retireExpenseRatio: 80
         },
         cashOnly: {
-          startAge: 25, initFunds: 0, startSalary: 150, salaryGrowth: 5.0, salaryCap: 300, retireAge: 60, inflationRate: 2.5, applyTax: true,
-          housingMode: 'mortgage', pureRentStartAge: 25, pureRentEndAge: 80, pureMonthlyRent: 2.5,
-          preRentStartAge: 25, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true, sellHouseAtRetire: false,
-          stockEnabled: false, stockReturnWork: 8.5, stockReturnRetire: 5.5, stockDivYield: 5.0, crashStressTest: false, bankDepositRate: 1.5,
+          startAge: 25, initStocks: 0, initCash: 0, initHouseVal: 0, initMortgage: 0, initMortgageYears: 0, initMortgageRate: 2.2, initHouseAge: 5,
+          startSalary: 140, salaryGrowth: 5.0, salaryCap: 300, retireAge: 60, inflationRate: 2.5, applyTax: true,
+          housingMode: 'mortgage', pureMonthlyRent: 2.5, preMonthlyRent: 1.0, buyAge: 32, housePrice: 1500, downPaymentPct: 20, mortgageRate: 3.0, mortgageYears: 30, houseAppreciation: 3.5, houseAgingSlowdown: true,
+          stockEnabled: false, stockReturn: 7.0, bankDepositRate: 1.5,
           childCount: 0, childTier: 'normal', childEdu: 24, firstChildAge: 32, childSpacing: 2, childAnnualCost: 25.0,
           carCount: 3, carCost: 200, carAge1: 30, carAge2: 45, carAge3: 60,
           baseExpense: 60, retireExpenseRatio: 80
@@ -1565,9 +2071,7 @@
         if (!isFinite(val)) return '0 萬';
         const sign = val < 0 ? '-' : '';
         const abs = Math.abs(val);
-        if (abs >= 10000) {
-          return `${sign}${(abs / 10000).toFixed(2)} 億`;
-        }
+        if (abs >= 10000) return `${sign}${(abs / 10000).toFixed(2)} 億`;
         return `${sign}${Math.round(abs).toLocaleString()} 萬`;
       }
 
@@ -1587,7 +2091,6 @@
         const b2 = 133 * inflFactor;
         const b3 = 266 * inflFactor;
         const b4 = 498 * inflFactor;
-
         if (taxable <= b1) return taxable * 0.05;
         if (taxable <= b2) return b1 * 0.05 + (taxable - b1) * 0.12;
         if (taxable <= b3) return b1 * 0.05 + (b2 - b1) * 0.12 + (taxable - b2) * 0.20;
@@ -1603,36 +2106,53 @@
         return list;
       }
 
-      // Core Monthly-Tick Simulation Engine
+      function getHouseStageInfo(ageYears) {
+        if (ageYears <= 15) return { label: `新屋增值期 (${ageYears}年)`, cls: 'badge-emerald' };
+        if (ageYears <= 30) return { label: `中古保值期 (${ageYears}年)`, cls: 'badge-amber' };
+        return { label: `老屋凍漲期 (${ageYears}年)`, cls: 'badge-rose' };
+      }
+
+      // Core Monthly-Tick Simulation Engine (Supports Current Baseline + Future Plan)
       function runSimulation(overrideStockEnabled, overrideAgingSlowdown) {
         const useStock = (typeof overrideStockEnabled === 'boolean') ? overrideStockEnabled : state.stockEnabled;
         const useAging = (typeof overrideAgingSlowdown === 'boolean') ? overrideAgingSlowdown : state.houseAgingSlowdown;
         const startAge = state.startAge;
         const inflRate = state.inflationRate / 100;
 
-        const rMonthStockWork = Math.pow(1 + state.stockReturnWork / 100, 1 / 12) - 1;
-        const rMonthStockRetire = Math.pow(1 + state.stockReturnRetire / 100, 1 / 12) - 1;
+        const rMonthStock = Math.pow(1 + state.stockReturn / 100, 1 / 12) - 1;
         const rMonthCash = Math.pow(1 + state.bankDepositRate / 100, 1 / 12) - 1;
         const rMonthHouseNew = Math.pow(1 + state.houseAppreciation / 100, 1 / 12) - 1;
         const rMonthHouseMid = Math.pow(1 + inflRate, 1 / 12) - 1;
 
-        // House Price Method A: Today's price appreciated to buyAge
+        // 1. Existing Property Setup
+        const hasInitHouse = state.initHouseVal > 0;
+        let initHouseValue = hasInitHouse ? state.initHouseVal : 0;
+        let initHouseAgeMonths = hasInitHouse ? state.initHouseAge * 12 : 0;
+        let initRemLoan = (hasInitHouse && state.initMortgage > 0 && state.initMortgageYears > 0) ? state.initMortgage : 0;
+        let initMortMonthsLeft = initRemLoan > 0 ? state.initMortgageYears * 12 : 0;
+        const initMonthlyMort = calcMonthlyMortgage(initRemLoan, state.initMortgageRate, state.initMortgageYears);
+
+        // 2. Future Property Setup (Method A) — Mutually exclusive: strictly disabled if already own a house
+        const willBuyFuture = !hasInitHouse && state.housingMode === 'mortgage' && state.buyAge > startAge;
         const yearsToBuy = Math.max(0, state.buyAge - startAge);
         const futureContractPrice = state.housePrice * Math.pow(1 + state.houseAppreciation / 100, yearsToBuy);
         const priceIncrease = futureContractPrice - state.housePrice;
         const priceIncreasePct = state.housePrice > 0 ? (priceIncrease / state.housePrice) * 100 : 0;
         const downPayment = futureContractPrice * (state.downPaymentPct / 100);
         const loanPrincipal = Math.max(0, futureContractPrice - downPayment);
-        const monthlyMortgage = calcMonthlyMortgage(loanPrincipal, state.mortgageRate, state.mortgageYears);
+        const futureMonthlyMort = calcMonthlyMortgage(loanPrincipal, state.mortgageRate, state.mortgageYears);
+
+        let ownsFutureHouse = false;
+        let futureHouseValue = 0;
+        let futureHouseAgeMonths = 0;
+        let futureRemLoan = 0;
+        let futureMortMonthsLeft = 0;
+
+        // Liquid assets start = initStocks + initCash
+        let liquidAssets = state.initStocks + state.initCash;
 
         const carAges = getActiveCarAges();
-
-        let liquidAssets = state.initFunds;
-        let ownsHouse = false;
-        let houseValue = 0;
-        let houseMonthsOwned = 0;
-        let remainingLoan = 0;
-        let mortgageMonthsLeft = 0;
+        const activeFutureCars = carAges.filter(ca => ca > startAge);
 
         const rows = [];
         const milestones = [];
@@ -1643,11 +2163,12 @@
         let totalChildNominal = 0;
         let totalChildToday = 0;
         let hitSalaryCap = false;
-        let mortgagePaidMilestone = false;
+        let initMortPaidFlag = false;
+        let futureMortPaidFlag = false;
 
-        milestones.push({ age: startAge, text: `💼 ${startAge}歲工作`, warn: false });
-        if (carAges.length > 0) {
-          milestones.push({ age: carAges[0], text: `🚗 ${carAges.join('/')}歲買車`, warn: false });
+        milestones.push({ age: startAge, text: `📍 ${startAge}歲起點`, warn: false });
+        if (activeFutureCars.length > 0) {
+          milestones.push({ age: activeFutureCars[0], text: `🚗 ${activeFutureCars.join('/')}歲買車`, warn: false });
         }
 
         for (let age = startAge; age <= END_AGE; age++) {
@@ -1656,7 +2177,6 @@
           const disc = state.realMode ? inflFactor : 1;
 
           // Active salary (Method B: nominal cap)
-          let annualGrossSalary = 0;
           let annualNetSalary = 0;
           if (age < state.retireAge) {
             const rawSalary = state.startSalary * Math.pow(1 + state.salaryGrowth / 100, yearIdx);
@@ -1664,31 +2184,22 @@
               hitSalaryCap = true;
               milestones.push({ age, text: `📈 ${age}歲達薪資上限`, warn: false });
             }
-            annualGrossSalary = Math.min(rawSalary, state.salaryCap);
-            const tax = state.applyTax ? calcTaiwanTax(annualGrossSalary, inflFactor) : 0;
-            annualNetSalary = Math.max(0, annualGrossSalary - tax);
+            const annualGross = Math.min(rawSalary, state.salaryCap);
+            const tax = state.applyTax ? calcTaiwanTax(annualGross, inflFactor) : 0;
+            annualNetSalary = Math.max(0, annualGross - tax);
           }
 
           if (age === state.retireAge) {
             milestones.push({ age, text: `🏖️ ${age}歲退休`, warn: false });
           }
 
-          if (state.childCount > 0 && age === state.firstChildAge) {
-            milestones.push({ age, text: `👶 ${age}歲育兒(${state.childCount}位)`, warn: false });
-          }
-
-          let yrSalary = 0;
-          let yrPassive = 0;
-          let yrLiving = 0;
-          let yrRent = 0;
-          let yrMortgage = 0;
-          let yrChild = 0;
-          let yrCar = 0;
+          let yrSalary = 0, yrPassive = 0, yrLiving = 0, yrRent = 0, yrMortgage = 0, yrChild = 0, yrCar = 0;
 
           const mNetSalary = annualNetSalary / 12;
           const livingRatio = age >= state.retireAge ? (state.retireExpenseRatio / 100) : 1.0;
           const mLivingBase = (state.baseExpense * livingRatio * inflFactor) / 12;
 
+          // Children (supports already-born children seamlessly)
           let activeKids = 0;
           for (let c = 0; c < state.childCount; c++) {
             const cBirth = state.firstChildAge + c * state.childSpacing;
@@ -1698,18 +2209,18 @@
           totalChildNominal += activeKids * state.childAnnualCost * inflFactor;
           totalChildToday += activeKids * state.childAnnualCost;
 
-          // Car purchases this year (can have multiple if same age)
+          // Car purchases this year (strictly > startAge)
           let carsThisYear = 0;
-          carAges.forEach(ca => { if (ca === age) carsThisYear++; });
+          carAges.forEach(ca => { if (ca === age && ca > startAge) carsThisYear++; });
 
           for (let m = 0; m < 12; m++) {
-            // Buy house event
-            if (state.housingMode === 'mortgage' && age === state.buyAge && m === 0) {
-              ownsHouse = true;
-              houseValue = futureContractPrice;
-              houseMonthsOwned = 0;
-              remainingLoan = loanPrincipal;
-              mortgageMonthsLeft = state.mortgageYears * 12;
+            // Buy future house event
+            if (willBuyFuture && age === state.buyAge && m === 0) {
+              ownsFutureHouse = true;
+              futureHouseValue = futureContractPrice;
+              futureHouseAgeMonths = 0;
+              futureRemLoan = loanPrincipal;
+              futureMortMonthsLeft = state.mortgageYears * 12;
               liquidAssets -= downPayment;
               milestones.push({ age, text: `🏠 ${age}歲買房(${Math.round(futureContractPrice)}萬)`, warn: false });
             }
@@ -1720,77 +2231,71 @@
               mCar = carsThisYear * state.carCost * inflFactor;
             }
 
-            // Sell house at retire event
-            if (state.housingMode === 'mortgage' && state.sellHouseAtRetire && age === state.retireAge && m === 0 && ownsHouse) {
-              const netProceeds = houseValue * 0.95 - remainingLoan;
-              liquidAssets += netProceeds;
-              ownsHouse = false;
-              houseValue = 0;
-              remainingLoan = 0;
-              mortgageMonthsLeft = 0;
-              milestones.push({ age, text: `💰 ${age}歲賣房變現`, warn: false });
-            }
-
-            // Market crash stress test
-            if (useStock && state.crashStressTest && m === 0 && yearIdx > 0 && yearIdx % 10 === 0) {
-              if (liquidAssets > 0) liquidAssets *= 0.75;
-            }
-
-            // Housing monthly cashflow & Scheme 2 appreciation
-            let mRent = 0;
+            // Existing House Appreciation & Mortgage
             let mMort = 0;
-            if (state.housingMode === 'rent') {
-              if (age >= state.pureRentStartAge && age <= state.pureRentEndAge) {
-                mRent = state.pureMonthlyRent * inflFactor;
+            if (hasInitHouse) {
+              initHouseAgeMonths++;
+              if (useAging) {
+                if (initHouseAgeMonths <= 180) initHouseValue *= (1 + rMonthHouseNew);
+                else if (initHouseAgeMonths <= 360) initHouseValue *= (1 + rMonthHouseMid);
+              } else {
+                initHouseValue *= (1 + rMonthHouseNew);
               }
-            } else {
-              if (!ownsHouse && age < state.buyAge && age >= state.preRentStartAge) {
-                mRent = state.preMonthlyRent * inflFactor;
-              }
-              if (ownsHouse) {
-                houseMonthsOwned++;
-                if (useAging) {
-                  if (houseMonthsOwned <= 180) {
-                    // 1~15 years: New house appreciation
-                    houseValue *= (1 + rMonthHouseNew);
-                  } else if (houseMonthsOwned <= 360) {
-                    // 16~30 years: Mid-age inflation match
-                    houseValue *= (1 + rMonthHouseMid);
-                  }
-                  // 31+ years: 0% nominal freeze
-                } else {
-                  houseValue *= (1 + rMonthHouseNew);
-                }
 
-                if (mortgageMonthsLeft > 0 && remainingLoan > 0) {
-                  const mInterest = remainingLoan * ((state.mortgageRate / 100) / 12);
-                  const pay = Math.min(monthlyMortgage, remainingLoan + mInterest);
-                  const principalPaid = Math.max(0, pay - mInterest);
-                  remainingLoan = Math.max(0, remainingLoan - principalPaid);
-                  mortgageMonthsLeft--;
-                  mMort = pay;
-                  if (mortgageMonthsLeft === 0 && !mortgagePaidMilestone) {
-                    mortgagePaidMilestone = true;
-                    milestones.push({ age, text: `🎉 ${age}歲房貸繳清`, warn: false });
-                  }
+              if (initMortMonthsLeft > 0 && initRemLoan > 0) {
+                const mInt = initRemLoan * ((state.initMortgageRate / 100) / 12);
+                const pay = Math.min(initMonthlyMort, initRemLoan + mInt);
+                initRemLoan = Math.max(0, initRemLoan - Math.max(0, pay - mInt));
+                initMortMonthsLeft--;
+                mMort += pay;
+                if (initMortMonthsLeft === 0 && !initMortPaidFlag) {
+                  initMortPaidFlag = true;
+                  milestones.push({ age, text: `🎉 ${age}歲房貸繳清`, warn: false });
                 }
+              }
+            }
+
+            // Future House Appreciation & Mortgage
+            if (ownsFutureHouse) {
+              futureHouseAgeMonths++;
+              if (useAging) {
+                if (futureHouseAgeMonths <= 180) futureHouseValue *= (1 + rMonthHouseNew);
+                else if (futureHouseAgeMonths <= 360) futureHouseValue *= (1 + rMonthHouseMid);
+              } else {
+                futureHouseValue *= (1 + rMonthHouseNew);
+              }
+
+              if (futureMortMonthsLeft > 0 && futureRemLoan > 0) {
+                const mInt = futureRemLoan * ((state.mortgageRate / 100) / 12);
+                const pay = Math.min(futureMonthlyMort, futureRemLoan + mInt);
+                futureRemLoan = Math.max(0, futureRemLoan - Math.max(0, pay - mInt));
+                futureMortMonthsLeft--;
+                mMort += pay;
+                if (futureMortMonthsLeft === 0 && !futureMortPaidFlag) {
+                  futureMortPaidFlag = true;
+                  milestones.push({ age, text: `🎉 ${age}歲新房貸繳清`, warn: false });
+                }
+              }
+            }
+
+            // Rent (only if NO existing house)
+            let mRent = 0;
+            if (!hasInitHouse) {
+              if (state.housingMode === 'rent') {
+                mRent = state.pureMonthlyRent * inflFactor;
+              } else if (state.housingMode === 'mortgage' && !ownsFutureHouse && age < state.buyAge) {
+                mRent = state.preMonthlyRent * inflFactor;
               }
             }
 
             // Monthly investment return
-            const rMonth = useStock
-              ? (age < state.retireAge ? rMonthStockWork : rMonthStockRetire)
-              : rMonthCash;
-
+            const rMonth = useStock ? rMonthStock : rMonthCash;
             const mInvestGain = liquidAssets > 0 ? liquidAssets * rMonth : 0;
-            const mPassiveCash = (useStock && age >= state.retireAge)
-              ? (liquidAssets > 0 ? liquidAssets * ((state.stockDivYield / 100) / 12) : 0)
-              : mInvestGain;
 
             liquidAssets += mInvestGain + mNetSalary - mLivingBase - mRent - mMort - mChildBase - mCar;
 
             yrSalary += mNetSalary;
-            yrPassive += mPassiveCash;
+            yrPassive += mInvestGain;
             yrLiving += mLivingBase;
             yrRent += mRent;
             yrMortgage += mMort;
@@ -1798,7 +2303,9 @@
             yrCar += mCar;
           }
 
-          const houseEquity = ownsHouse ? Math.max(0, houseValue - remainingLoan) : 0;
+          const totalHouseVal = initHouseValue + futureHouseValue;
+          const totalRemLoan = initRemLoan + futureRemLoan;
+          const houseEquity = Math.max(0, totalHouseVal - totalRemLoan);
           const totalNetWorth = liquidAssets + houseEquity;
 
           const dLiquid = liquidAssets / disc;
@@ -1841,10 +2348,16 @@
             netCashFlow: dNetCash,
             liquid: dLiquid,
             houseEquity: dHouseEq,
-            houseValueDisplay: houseValue / disc,
             netWorth: dNetWorth,
             isCrunch: liquidAssets < 0
           });
+        }
+
+        // Old house freeze age marker for chart
+        let freezeAge = null;
+        if (useAging) {
+          if (hasInitHouse) freezeAge = startAge + Math.max(0, 31 - state.initHouseAge);
+          else if (willBuyFuture) freezeAge = state.buyAge + 30;
         }
 
         return {
@@ -1855,56 +2368,68 @@
           firstLiquidityCrunchAge,
           minLiquidDisplay,
           retireFirstPassiveDisplay,
+          hasInitHouse,
+          initMonthlyMort,
+          willBuyFuture,
           yearsToBuy,
           futureContractPrice,
           priceIncrease,
           priceIncreasePct,
           downPayment,
           loanPrincipal,
-          monthlyMortgage,
+          futureMonthlyMort,
           totalChildNominal,
-          totalChildToday
+          totalChildToday,
+          freezeAge
         };
       }
 
       function syncInputsFromState() {
         const rangeIds = [
-          'startAge', 'initFunds', 'startSalary', 'salaryGrowth', 'salaryCap', 'retireAge', 'inflationRate',
-          'pureRentStartAge', 'pureRentEndAge', 'pureMonthlyRent',
-          'preRentStartAge', 'preMonthlyRent', 'buyAge', 'housePrice', 'downPaymentPct', 'mortgageRate', 'houseAppreciation',
-          'stockReturnWork', 'stockReturnRetire', 'stockDivYield', 'bankDepositRate',
+          'startAge', 'initStocks', 'initCash', 'initHouseVal', 'initMortgage', 'initMortgageYears', 'initMortgageRate', 'initHouseAge',
+          'startSalary', 'salaryGrowth', 'salaryCap', 'retireAge', 'inflationRate',
+          'pureMonthlyRent', 'preMonthlyRent', 'buyAge', 'housePrice', 'downPaymentPct', 'mortgageRate', 'houseAppreciation',
+          'stockReturn', 'bankDepositRate',
           'firstChildAge', 'childSpacing', 'childAnnualCost',
-          'carAge1', 'carAge2', 'carAge3',
-          'retireExpenseRatio'
+          'carAge1', 'carAge2', 'carAge3', 'retireExpenseRatio'
         ];
         rangeIds.forEach(id => {
           const el = document.getElementById(id);
           if (el) el.value = state[id];
         });
 
-        const carSlider = document.getElementById('carCostSlider');
-        if (carSlider) carSlider.value = Math.min(500, Math.max(50, state.carCost));
-        const carInput = document.getElementById('inputCarCost');
-        if (carInput && document.activeElement !== carInput) carInput.value = state.carCost;
+        const syncNum = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && document.activeElement !== el) el.value = val;
+        };
+        syncNum('inputInitStocks', state.initStocks);
+        syncNum('inputInitCash', state.initCash);
+        syncNum('inputInitHouseVal', state.initHouseVal);
+        syncNum('inputInitMortgage', state.initMortgage);
+        syncNum('inputCarCost', state.carCost);
+        document.getElementById('carCostSlider').value = Math.min(500, Math.max(50, state.carCost));
 
         const monthlyExp = state.baseExpense / 12;
-        const expSlider = document.getElementById('monthlyExpenseSlider');
-        if (expSlider) expSlider.value = Math.min(25, Math.max(1.5, monthlyExp)).toFixed(1);
-        const expInput = document.getElementById('inputMonthlyExpense');
-        if (expInput && document.activeElement !== expInput) expInput.value = monthlyExp.toFixed(1);
+        document.getElementById('monthlyExpenseSlider').value = Math.min(25, Math.max(1.5, monthlyExp)).toFixed(1);
+        syncNum('inputMonthlyExpense', monthlyExp.toFixed(1));
 
         document.getElementById('applyTax').checked = !!state.applyTax;
         document.getElementById('houseAgingSlowdown').checked = !!state.houseAgingSlowdown;
-        document.getElementById('sellHouseAtRetire').checked = !!state.sellHouseAtRetire;
-        document.getElementById('crashStressTest').checked = !!state.crashStressTest;
 
         document.getElementById('btnModeReal').className = state.realMode ? 'pill-btn active-emerald' : 'pill-btn';
         document.getElementById('btnModeNominal').className = !state.realMode ? 'pill-btn active' : 'pill-btn';
 
+        const hasInitHouse = state.initHouseVal > 0;
+        document.getElementById('initHouseSubControls').style.display = hasInitHouse ? 'flex' : 'none';
+        document.getElementById('boxAlreadyOwnHouse').style.display = hasInitHouse ? 'block' : 'none';
+        document.getElementById('boxNoHouseModeSwitch').style.display = hasInitHouse ? 'none' : 'flex';
+        document.getElementById('rowFutureMortRate').style.display = hasInitHouse ? 'none' : 'flex';
+
         document.getElementById('btnHouseRent').className = state.housingMode === 'rent' ? 'btn active' : 'btn';
         document.getElementById('btnHouseMortgage').className = state.housingMode === 'mortgage' ? 'btn active-amber' : 'btn';
-        document.getElementById('sectionPureRent').style.display = state.housingMode === 'rent' ? 'flex' : 'none';
-        document.getElementById('sectionMortgage').style.display = state.housingMode === 'mortgage' ? 'flex' : 'none';
+        document.getElementById('sectionPureRent').style.display = (!hasInitHouse && state.housingMode === 'rent') ? 'flex' : 'none';
+        document.getElementById('sectionMortgage').style.display = (!hasInitHouse && state.housingMode === 'mortgage') ? 'flex' : 'none';
+        document.getElementById('boxPreRent').style.display = hasInitHouse ? 'none' : 'flex';
 
         [20, 30, 40].forEach(y => {
           document.getElementById(`btnTerm${y}`).className = state.mortgageYears === y ? 'btn active-amber' : 'btn';
@@ -1912,8 +2437,6 @@
 
         document.getElementById('btnStockOn').className = state.stockEnabled ? 'btn active-emerald' : 'btn';
         document.getElementById('btnStockOff').className = !state.stockEnabled ? 'btn active-rose' : 'btn';
-        document.getElementById('sectionStockOn').style.display = state.stockEnabled ? 'flex' : 'none';
-        document.getElementById('sectionStockOff').style.display = !state.stockEnabled ? 'flex' : 'none';
 
         [0, 1, 2, 3].forEach(c => {
           document.getElementById(`btnChild${c}`).className = state.childCount === c ? 'btn active' : 'btn';
@@ -1932,18 +2455,14 @@
         document.getElementById('btnEdu24').className = state.childEdu === 24 ? 'btn active' : 'btn';
       }
 
-      function enforceConstraints(changedId) {
+      function enforceConstraints() {
         if (state.salaryCap < state.startSalary) state.salaryCap = state.startSalary;
         if (state.retireAge <= state.startAge) state.retireAge = Math.min(75, state.startAge + 1);
-        if (state.pureRentStartAge < state.startAge) state.pureRentStartAge = state.startAge;
-        if (changedId === 'pureRentStartAge' && state.pureRentStartAge > state.pureRentEndAge) {
-          state.pureRentEndAge = state.pureRentStartAge;
+        if (state.initMortgage > state.initHouseVal) state.initMortgage = state.initHouseVal;
+        if (state.initHouseVal === 0) {
+          state.initMortgage = 0;
+          state.initMortgageYears = 0;
         }
-        if (changedId === 'pureRentEndAge' && state.pureRentEndAge < state.pureRentStartAge) {
-          state.pureRentStartAge = state.pureRentEndAge;
-        }
-        if (state.buyAge < state.startAge) state.buyAge = state.startAge;
-        if (state.preRentStartAge < state.startAge) state.preRentStartAge = state.startAge;
       }
 
       function updateAll() {
@@ -1952,7 +2471,8 @@
 
           const res = runSimulation(state.stockEnabled, state.houseAgingSlowdown);
           const parallel = runSimulation(!state.stockEnabled, state.houseAgingSlowdown);
-          const noAgingRef = state.housingMode === 'mortgage' ? runSimulation(state.stockEnabled, false) : null;
+          const hasAnyHouse = res.hasInitHouse || res.willBuyFuture;
+          const noAgingRef = hasAnyHouse ? runSimulation(state.stockEnabled, false) : null;
 
           lastSimMain = res;
           lastSimParallel = parallel;
@@ -1961,10 +2481,39 @@
           const workYears = Math.max(0, state.retireAge - state.startAge);
           const inflPower100 = 100 / Math.pow(1 + state.inflationRate / 100, yearsSpan);
 
-          // Tab 1
-          document.getElementById('badgeWorkYears').textContent = `工作 ${workYears} 年`;
+          // Tab 0: 現況起點
+          document.getElementById('badgeSimSpan').textContent = `${state.startAge} → 80歲 (${yearsSpan}年)`;
           document.getElementById('val-startAge').textContent = `${state.startAge} 歲`;
-          document.getElementById('val-initFunds').textContent = `${state.initFunds} 萬`;
+          document.getElementById('val-initMortgageYears').textContent = `${state.initMortgageYears} 年`;
+          document.getElementById('val-initMortgageRate').textContent = `${state.initMortgageRate.toFixed(1)}%`;
+          document.getElementById('val-initHouseAge').textContent = `${state.initHouseAge} 年`;
+
+          const curHouseEq = Math.max(0, state.initHouseVal - state.initMortgage);
+          const curNetWorth = state.initStocks + state.initCash + curHouseEq;
+          document.getElementById('lblCurrentNetWorth').textContent = formatMoney(curNetWorth);
+          document.getElementById('lblCurrentHouseEquity').textContent = formatMoney(curHouseEq);
+          document.getElementById('lblCurrentMortMonthly').textContent = `${res.initMonthlyMort.toFixed(2)} 萬 / 月`;
+
+          const stageBadge = document.getElementById('badgeInitHouseStage');
+          const stageDesc = document.getElementById('lblCurrentHouseStageDesc');
+          const smartLink = document.getElementById('lblSmartHouseLink');
+          if (state.initHouseVal > 0) {
+            const st = getHouseStageInfo(state.initHouseAge);
+            stageBadge.textContent = st.label;
+            stageBadge.className = `badge ${st.cls}`;
+            stageDesc.textContent = `${st.label}`;
+            smartLink.className = 'success-box';
+            smartLink.textContent = '✅ 已啟用「已經持有房地產」模式：自動免除房租、不額外購屋，並直接套用方案 2 屋齡降速。';
+          } else {
+            stageBadge.textContent = '尚未持有';
+            stageBadge.className = 'badge badge-amber';
+            stageDesc.textContent = '尚未持有不動產';
+            smartLink.className = 'info-box';
+            smartLink.textContent = '💡 尚未持有現有不動產，居住支出將依「2. 房租/房貸」設定執行。';
+          }
+
+          // Tab 1: 職涯通膨
+          document.getElementById('badgeWorkYears').textContent = `工作 ${workYears} 年`;
           document.getElementById('val-startSalary').textContent = `${state.startSalary} 萬 / 年`;
           document.getElementById('val-salaryGrowth').textContent = `${state.salaryGrowth.toFixed(1)}%`;
           document.getElementById('val-salaryCap').textContent = `${state.salaryCap} 萬 / 年`;
@@ -1972,65 +2521,51 @@
           document.getElementById('val-inflationRate').textContent = `${state.inflationRate.toFixed(1)}%`;
           document.getElementById('lblInflationPreview').textContent = `80 歲的 100 萬 ≈ 今天的 ${inflPower100.toFixed(1)} 萬`;
 
-          // Tab 2
-          const pureRentYears = Math.max(0, state.pureRentEndAge - state.pureRentStartAge + 1);
-          document.getElementById('badgePureRentDur').textContent = `${state.pureRentStartAge}–${state.pureRentEndAge}歲 (共 ${pureRentYears} 年)`;
-          document.getElementById('val-pureRentStartAge').textContent = `${state.pureRentStartAge} 歲`;
-          document.getElementById('val-pureRentEndAge').textContent = `${state.pureRentEndAge} 歲`;
+          // Tab 2: 房租/房貸
+          document.getElementById('badgePureRentDur').textContent = `${state.startAge}–80歲`;
           document.getElementById('val-pureMonthlyRent').textContent = `${state.pureMonthlyRent.toFixed(1)} 萬 / 月`;
-
-          const preRentYears = Math.max(0, state.buyAge - state.preRentStartAge);
-          document.getElementById('badgePreRentDur').textContent =
-            preRentYears > 0 ? `${state.preRentStartAge}–${state.buyAge - 1}歲 (${preRentYears}年)` : '無買房前房租 (0年)';
-          document.getElementById('val-preRentStartAge').textContent = `${state.preRentStartAge} 歲`;
+          const preRentYrs = Math.max(0, state.buyAge - state.startAge);
+          document.getElementById('badgePreRentDur').textContent = preRentYrs > 0 ? `${state.startAge}–${state.buyAge - 1}歲 (${preRentYrs}年)` : '無買房前房租';
           document.getElementById('val-preMonthlyRent').textContent = `${state.preMonthlyRent.toFixed(1)} 萬 / 月`;
 
           const mortEnd = state.buyAge + state.mortgageYears - 1;
           document.getElementById('val-buyAge').textContent = `${state.buyAge} 歲`;
-          document.getElementById('badgeMortSpan').textContent = `${state.buyAge}–${mortEnd}歲`;
+          document.getElementById('badgeMortSpan').textContent = res.willBuyFuture ? `${state.buyAge}–${mortEnd}歲` : '已過期跳過';
+          document.getElementById('lblBuyAgeSkipped').style.display = (state.housingMode === 'mortgage' && !res.willBuyFuture) ? 'block' : 'none';
           document.getElementById('val-housePrice').textContent = `${state.housePrice.toLocaleString()} 萬`;
           document.getElementById('val-downPaymentPct').textContent = `${state.downPaymentPct}%`;
-          document.getElementById('val-mortgageRate').textContent = `${state.mortgageRate.toFixed(1)}%`;
           document.getElementById('val-mortgageYears').textContent = `${state.mortgageYears} 年`;
+          document.getElementById('val-mortgageRate').textContent = `${state.mortgageRate.toFixed(1)}%`;
           document.getElementById('val-houseAppreciation').textContent = `${state.houseAppreciation.toFixed(1)}%`;
 
           document.getElementById('lblHouseWaitYears').textContent = `等待 ${res.yearsToBuy} 年 (${state.startAge}→${state.buyAge}歲)`;
           document.getElementById('lblHouseTodayTitle').textContent = `今日基準房價 (${state.startAge}歲)`;
-          document.getElementById('lblHouseTodayVal').textContent = `${Math.round(state.housePrice).toLocaleString()} 萬`;
+          document.getElementById('lblHouseTodayVal').textContent = `${state.housePrice.toLocaleString()} 萬`;
           document.getElementById('lblHouseGainPct').textContent = `期間上漲金額 (+${res.priceIncreasePct.toFixed(1)}%)`;
           document.getElementById('lblHouseGainVal').textContent = `+${Math.round(res.priceIncrease).toLocaleString()} 萬`;
           document.getElementById('lblHouseFutureTitle').textContent = `${state.buyAge}歲預估成交總價`;
           document.getElementById('lblHouseFutureVal').textContent = `${Math.round(res.futureContractPrice).toLocaleString()} 萬`;
-          document.getElementById('lblHouseDownTitle').textContent = `${state.buyAge}歲需備頭期款 (${state.downPaymentPct}%)`;
+          document.getElementById('lblHouseDownTitle').textContent = `需備頭期款 (${state.downPaymentPct}%)`;
           document.getElementById('lblHouseDownVal').textContent = `${Math.round(res.downPayment).toLocaleString()} 萬`;
-          document.getElementById('lblHouseFormulaNote').innerHTML =
-            `貸款 <strong>${Math.round(res.loanPrincipal).toLocaleString()} 萬</strong> (${state.mortgageRate.toFixed(1)}% / ${state.mortgageYears}年)｜每月固定本息約 <strong class="c-amber">${res.monthlyMortgage.toFixed(2)} 萬</strong>`;
+          document.getElementById('lblHouseFormulaNote').textContent =
+            `貸款 ${Math.round(res.loanPrincipal).toLocaleString()} 萬 (${state.mortgageRate.toFixed(1)}%/${state.mortgageYears}年)｜每月固定本息約 ${res.futureMonthlyMort.toFixed(2)} 萬`;
 
-          // Scheme 2 Aging Slowdown info
-          const freezeAge = state.buyAge + 30;
           document.getElementById('lblAgingDetail').innerHTML =
-            `• 持有 1~15 年：新屋增值 +${state.houseAppreciation.toFixed(1)}%/年<br>` +
-            `• 持有 16~30 年：中古保值 (跟隨通膨 +${state.inflationRate.toFixed(1)}%)<br>` +
-            `• 持有 31 年起 (${freezeAge}歲~)：老屋凍漲 0%`;
-
-          const modeLabel = state.realMode ? '今日購買力' : '實際帳單名目';
-          if (noAgingRef && !state.sellHouseAtRetire) {
+            `• 屋齡 0~15 年：新屋增值 +${state.houseAppreciation.toFixed(1)}%/年<br>` +
+            `• 屋齡 16~30 年：中古保值 (跟隨通膨 +${state.inflationRate.toFixed(1)}%)<br>` +
+            `• 屋齡 31 年起：老屋凍漲 0%`;
+          if (noAgingRef) {
             const diffAging = noAgingRef.finalRow.houseEquity - res.finalRow.houseEquity;
-            document.getElementById('lblAgingCompare').innerHTML = state.houseAgingSlowdown
-              ? `✅ 已防灌水：80歲房產淨值 <strong>${formatMoney(res.finalRow.houseEquity)}</strong>（比無限複利少灌水 ${formatMoney(diffAging)}）`
-              : `⚠️ 未啟用降速：80歲房產淨值將滾至 <strong>${formatMoney(res.finalRow.houseEquity)}</strong>`;
+            document.getElementById('lblAgingCompare').textContent = state.houseAgingSlowdown
+              ? `✅ 80歲房產淨值 ${formatMoney(res.finalRow.houseEquity)}（較無限複利減少灌水 ${formatMoney(diffAging)}）`
+              : `⚠️ 未降速 80歲房產淨值 ${formatMoney(res.finalRow.houseEquity)}（建議開啟避免高估）`;
           } else {
-            document.getElementById('lblAgingCompare').textContent = state.sellHouseAtRetire
-              ? '已設定退休賣房變現，80歲無房產餘額。'
-              : '純租屋模式不適用房價折舊。';
+            document.getElementById('lblAgingCompare').textContent = '目前為純租屋或無購屋計畫。';
           }
 
-          // Tab 3
-          document.getElementById('val-stockReturnWork').textContent = `${state.stockReturnWork.toFixed(1)}%`;
-          document.getElementById('val-stockReturnRetire').textContent = `${state.stockReturnRetire.toFixed(1)}%`;
-          document.getElementById('val-stockDivYield').textContent = `${state.stockDivYield.toFixed(1)}%`;
+          // Tab 3: 股票投資
+          document.getElementById('val-stockReturn').textContent = `${state.stockReturn.toFixed(1)}%`;
           document.getElementById('val-bankDepositRate').textContent = `${state.bankDepositRate.toFixed(1)}%`;
-
           const realDeposit = ((1 + state.bankDepositRate / 100) / (1 + state.inflationRate / 100) - 1) * 100;
           const alertEl = document.getElementById('lblRealRateAlert');
           if (realDeposit < 0) {
@@ -2041,14 +2576,21 @@
             alertEl.textContent = `✅ 定存實質年報酬約 +${realDeposit.toFixed(2)}%，可勉強抗通膨。`;
           }
 
-          // Tab 4
+          // Tab 4: 小孩開銷
           document.getElementById('val-firstChildAge').textContent = `${state.firstChildAge} 歲`;
           document.getElementById('val-childSpacing').textContent = `${state.childSpacing} 年`;
           document.getElementById('val-childAnnualCost').textContent = `${state.childAnnualCost.toFixed(1)} 萬 / 年`;
           document.getElementById('lblChildTotalToday').textContent = formatMoney(res.totalChildToday);
           document.getElementById('lblChildTotalNominal').textContent = formatMoney(res.totalChildNominal);
+          if (state.childCount > 0 && state.firstChildAge < state.startAge) {
+            const kidNowAge = state.startAge - state.firstChildAge;
+            const remYrs = Math.max(0, state.childEdu - kidNowAge);
+            document.getElementById('lblChildAgeNote').textContent = `✅ 第一胎目前已 ${kidNowAge} 歲，系統自動接軌計算剩餘 ${remYrs} 年扶養費。`;
+          } else {
+            document.getElementById('lblChildAgeNote').textContent = '若設定小於目前年紀，系統將自動接軌計算剩餘扶養年數。';
+          }
 
-          // Tab 5 (Car)
+          // Tab 5: 買車換車
           document.getElementById('badgeCarCount').textContent = `換車 ${state.carCount} 次`;
           document.getElementById('val-carAge1').textContent = `${state.carAge1} 歲`;
           document.getElementById('val-carAge2').textContent = `${state.carAge2} 歲`;
@@ -2058,17 +2600,20 @@
           if (carBody) {
             let sumToday = 0, sumNom = 0;
             const carRowsHtml = carAges.map((ca, idx) => {
-              const yrs = Math.max(0, ca - state.startAge);
+              if (ca <= state.startAge) {
+                return `<tr><td>第 ${idx + 1} 台 (${ca}歲)</td><td style="color:var(--text-dim);">已過期跳過</td><td style="color:var(--text-dim);">0 萬</td></tr>`;
+              }
+              const yrs = ca - state.startAge;
               const nom = state.carCost * Math.pow(1 + state.inflationRate / 100, yrs);
               sumToday += state.carCost;
               sumNom += nom;
               return `<tr><td>第 ${idx + 1} 台 (${ca}歲)</td><td>${state.carCost} 萬</td><td class="c-teal" style="font-weight:700;">${Math.round(nom).toLocaleString()} 萬</td></tr>`;
             }).join('');
             carBody.innerHTML = carRowsHtml +
-              `<tr style="border-top:1px solid var(--border-light); font-weight:700;"><td>合計 (${carAges.length} 台)</td><td>${sumToday} 萬</td><td class="c-amber">${Math.round(sumNom).toLocaleString()} 萬</td></tr>`;
+              `<tr style="border-top:1px solid var(--border-light); font-weight:700;"><td>未來合計</td><td>${sumToday} 萬</td><td class="c-amber">${Math.round(sumNom).toLocaleString()} 萬</td></tr>`;
           }
 
-          // Tab 6 (Expense & Diagnostics)
+          // Tab 6: 開銷診斷
           const monthlyBase = state.baseExpense / 12;
           document.getElementById('val-baseExpense').textContent = `${state.baseExpense.toFixed(1).replace(/\.0$/, '')} 萬 / 年`;
           document.getElementById('lblBaseExpenseMonthly').textContent =
@@ -2096,7 +2641,8 @@
             }).join('');
           }
 
-          // Top KPIs
+          // Top 5 KPIs
+          const modeLabel = state.realMode ? '今日購買力' : '實際帳單名目';
           document.getElementById('kpiNetWorthTag').textContent = modeLabel;
           document.getElementById('kpiNetWorth').textContent = formatMoney(res.finalRow.netWorth);
           document.getElementById('kpiNetWorth').className = res.finalRow.netWorth >= 0 ? 'kpi-val c-emerald' : 'kpi-val c-rose';
@@ -2114,28 +2660,43 @@
           document.getElementById('kpiRetirePassive').className = res.fiAge ? 'kpi-val c-blue' : 'kpi-val c-amber';
           document.getElementById('kpiRetirePassiveSub').textContent = `退休首年被動 ${formatMoney(res.retireFirstPassiveDisplay)} / 年`;
 
-          if (state.housingMode === 'mortgage') {
-            document.getElementById('kpiHousingTag').textContent = `${state.mortgageRate.toFixed(1)}% / ${state.mortgageYears}年`;
-            document.getElementById('kpiHousingVal').textContent = `${res.monthlyMortgage.toFixed(2)} 萬 / 月`;
-            document.getElementById('kpiHousingSub').textContent = `${state.buyAge}歲成交 ${Math.round(res.futureContractPrice)} 萬 (頭期 ${Math.round(res.downPayment)} 萬)`;
-          } else {
+          // Housing KPI (Mutually exclusive: Already Own vs Future Plan)
+          if (res.hasInitHouse) {
+            document.getElementById('kpiHousingTag').textContent = '✅ 已經持有房地產';
+            if (res.initMonthlyMort > 0) {
+              document.getElementById('kpiHousingVal').textContent = `${res.initMonthlyMort.toFixed(2)} 萬 / 月`;
+              document.getElementById('kpiHousingSub').textContent = `現有房貸 ${state.initMortgage}萬 (${state.initMortgageRate.toFixed(1)}% / 剩${state.initMortgageYears}年)`;
+            } else {
+              document.getElementById('kpiHousingVal').textContent = '0 萬 / 月';
+              document.getElementById('kpiHousingSub').textContent = '現有自住房已繳清 (免付房租)';
+            }
+          } else if (res.willBuyFuture) {
+            document.getElementById('kpiHousingTag').textContent = `${state.mortgageRate.toFixed(1)}% 利率`;
+            document.getElementById('kpiHousingVal').textContent = `${res.futureMonthlyMort.toFixed(2)} 萬 / 月`;
+            document.getElementById('kpiHousingSub').textContent = `${state.buyAge}歲買房貸 ${Math.round(res.loanPrincipal)}萬 (${state.mortgageYears}年)`;
+          } else if (state.housingMode === 'rent') {
             document.getElementById('kpiHousingTag').textContent = '純租屋模式';
-            document.getElementById('kpiHousingVal').textContent = `${state.pureMonthlyRent.toFixed(1)} 萬 / 月`;
-            document.getElementById('kpiHousingSub').textContent = `${state.pureRentStartAge}–${state.pureRentEndAge}歲 (隨通膨調整)`;
+            document.getElementById('kpiHousingVal').textContent = `租 ${state.pureMonthlyRent.toFixed(1)} 萬 / 月`;
+            document.getElementById('kpiHousingSub').textContent = '隨通膨上調 (無房貸)';
+          } else {
+            document.getElementById('kpiHousingTag').textContent = '無房租/房貸';
+            document.getElementById('kpiHousingVal').textContent = '0 萬 / 月';
+            document.getElementById('kpiHousingSub').textContent = '買房年齡已過期跳過';
           }
 
-          const healthEl = document.getElementById('kpiHealth');
+          // Inflation & Health KPI
+          document.getElementById('kpiInflTag').textContent = `通膨 ${state.inflationRate.toFixed(1)}%`;
+          document.getElementById('kpiInflVal').textContent = `100萬 ≈ ${inflPower100.toFixed(1)}萬`;
+          const kpiInflSub = document.getElementById('kpiInflSub');
           const diagLiq = document.getElementById('diagLiquidityBox');
           if (res.firstLiquidityCrunchAge !== null) {
-            healthEl.textContent = `🔴 ${res.firstLiquidityCrunchAge}歲見底`;
-            healthEl.className = 'kpi-val c-rose';
-            document.getElementById('kpiHealthSub').textContent = `最低流動 ${formatMoney(res.minLiquidDisplay)}`;
+            kpiInflSub.textContent = `現金流警報：🔴 ${res.firstLiquidityCrunchAge}歲見底`;
+            kpiInflSub.className = 'kpi-foot c-rose';
             diagLiq.className = 'alert-box';
-            diagLiq.textContent = `⚠️ 流動現金警報：於 ${res.firstLiquidityCrunchAge} 歲出現資金缺口（最低 ${formatMoney(res.minLiquidDisplay)}），建議降低房價/開銷或調整退休年齡。`;
+            diagLiq.textContent = `⚠️ 流動現金警報：於 ${res.firstLiquidityCrunchAge} 歲出現資金缺口（最低 ${formatMoney(res.minLiquidDisplay)}），建議調整房價、開銷或退休年齡。`;
           } else {
-            healthEl.textContent = '🟢 現金安全';
-            healthEl.className = 'kpi-val c-emerald';
-            document.getElementById('kpiHealthSub').textContent = `最低流動 ${formatMoney(res.minLiquidDisplay)}`;
+            kpiInflSub.textContent = `現金流健康：🟢 全程安全`;
+            kpiInflSub.className = 'kpi-foot c-emerald';
             diagLiq.className = 'success-box';
             diagLiq.textContent = `🟢 流動現金安全：80歲前全程無資金缺口，最低流動金融資產維持在 ${formatMoney(res.minLiquidDisplay)} 以上。`;
           }
@@ -2144,13 +2705,13 @@
             `📊 股票投資效應：相較於${state.stockEnabled ? '都不買股純定存' : '開啟股票ETF複利'}，80歲終局總淨資產差距為 ${(stockDiff >= 0 ? '+' : '') + formatMoney(stockDiff)}（${modeLabel}）。`;
 
           const diagHouseBox = document.getElementById('diagHouseAgingBox');
-          if (state.housingMode === 'mortgage' && noAgingRef && !state.sellHouseAtRetire) {
+          if (noAgingRef) {
             const diffA = noAgingRef.finalRow.houseEquity - res.finalRow.houseEquity;
             diagHouseBox.textContent = state.houseAgingSlowdown
               ? `🏚️ 方案 2 屋齡降速：80歲房產淨值 ${formatMoney(res.finalRow.houseEquity)}，成功過濾掉無限複利造成的 ${formatMoney(diffA)} 帳面灌水。`
               : `⚠️ 未啟用屋齡降速：80歲房產淨值 ${formatMoney(res.finalRow.houseEquity)}，建議開啟方案 2 避免老屋高估。`;
           } else {
-            diagHouseBox.textContent = '🏠 目前為純租屋或退休賣房模式，80歲無房產餘額。';
+            diagHouseBox.textContent = '🏠 目前無持有或未來購屋計畫。';
           }
 
           document.getElementById('diagInflationBox').textContent =
@@ -2179,8 +2740,7 @@
             <td class="c-emerald">${formatMoney(r.salary)}</td>
             <td class="c-blue">${formatMoney(r.passive)}</td>
             <td class="c-rose">${formatMoney(r.living)}</td>
-            <td class="c-purple">${formatMoney(r.rent)}</td>
-            <td class="c-amber">${formatMoney(r.mortgage)}</td>
+            <td class="c-amber">${formatMoney(r.rent + r.mortgage)}</td>
             <td class="c-pink">${formatMoney(r.child)}</td>
             <td class="c-teal">${formatMoney(r.car)}</td>
             <td class="${r.netCashFlow < 0 ? 'c-rose' : 'c-emerald'}">${(r.netCashFlow >= 0 ? '+' : '') + formatMoney(r.netCashFlow)}</td>
@@ -2220,8 +2780,7 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        let minVal = 0;
-        let maxVal = 1000;
+        let minVal = 0, maxVal = 1000;
         for (let i = 0; i < n; i++) {
           minVal = Math.min(minVal, rows[i].liquid, rows[i].netWorth, pRows[i].netWorth);
           maxVal = Math.max(maxVal, rows[i].netWorth, pRows[i].netWorth, rows[i].liquid + rows[i].houseEquity);
@@ -2300,7 +2859,7 @@
         }
         ctx.stroke();
 
-        // Vertical markers: Retire & Old House Freeze
+        // Vertical Markers: Retire & Old House Freeze
         const retireIdx = state.retireAge - state.startAge;
         if (retireIdx >= 0 && retireIdx < n) {
           const rx = xAt(retireIdx);
@@ -2315,27 +2874,31 @@
           ctx.restore();
         }
 
-        if (state.housingMode === 'mortgage' && state.houseAgingSlowdown && !state.sellHouseAtRetire) {
-          const freezeIdx = (state.buyAge + 30) - state.startAge;
+        if (lastSimMain.freezeAge !== null) {
+          const freezeIdx = lastSimMain.freezeAge - state.startAge;
           if (freezeIdx >= 0 && freezeIdx < n) {
             const fx = xAt(freezeIdx);
             ctx.save();
             ctx.setLineDash([2, 3]);
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(fx, pad.top);
             ctx.lineTo(fx, pad.top + plotH);
             ctx.stroke();
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px -apple-system, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('老屋凍漲', fx + 4, pad.top + 8);
             ctx.restore();
           }
         }
 
-        // X Axis Age Labels
+        // X Axis
         ctx.fillStyle = '#94a3b8';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        const step = n > 40 ? 5 : 2;
+        const step = n > 35 ? 5 : 2;
         for (let i = 0; i < n; i += step) ctx.fillText(`${rows[i].age}歲`, xAt(i), pad.top + plotH + 7);
         if ((n - 1) % step !== 0) ctx.fillText(`${rows[n - 1].age}歲`, xAt(n - 1), pad.top + plotH + 7);
 
@@ -2369,14 +2932,18 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        let maxVal = 100;
+        let minVal = 0, maxVal = 100;
         for (let i = 0; i < n; i++) {
           const inc = rows[i].salary + Math.max(0, rows[i].passive);
-          maxVal = Math.max(maxVal, inc, rows[i].totalExpense);
+          maxVal = Math.max(maxVal, inc, rows[i].totalExpense, rows[i].netCashFlow);
+          minVal = Math.min(minVal, rows[i].netCashFlow);
         }
         maxVal *= 1.12;
+        if (minVal < 0) minVal *= 1.15;
+        const range = Math.max(1, maxVal - minVal);
 
-        const yAt = val => pad.top + plotH - (val / maxVal) * plotH;
+        const yAt = val => pad.top + plotH - ((val - minVal) / range) * plotH;
+        const yZero = yAt(0);
 
         ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
         ctx.fillStyle = '#94a3b8';
@@ -2384,7 +2951,7 @@
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         for (let t = 0; t <= 4; t++) {
-          const val = (maxVal * t) / 4;
+          const val = minVal + (range * t) / 4;
           const y = yAt(val);
           ctx.beginPath();
           ctx.moveTo(pad.left, y);
@@ -2406,18 +2973,18 @@
           }
 
           // Left bar: Income
-          let yInc = pad.top + plotH;
-          const hSal = (r.salary / maxVal) * plotH;
+          let yInc = yZero;
+          const hSal = (r.salary / range) * plotH;
           ctx.fillStyle = '#10b981';
           ctx.fillRect(cx - barW - 0.5, yInc - hSal, barW, hSal);
           yInc -= hSal;
 
-          const hPas = (Math.max(0, r.passive) / maxVal) * plotH;
+          const hPas = (Math.max(0, r.passive) / range) * plotH;
           ctx.fillStyle = '#3b82f6';
           ctx.fillRect(cx - barW - 0.5, yInc - hPas, barW, hPas);
 
           // Right bar: Expenses
-          let yExp = pad.top + plotH;
+          let yExp = yZero;
           const segs = [
             { val: r.living, color: '#f43f5e' },
             { val: r.rent, color: '#a855f7' },
@@ -2426,7 +2993,7 @@
             { val: r.car, color: '#14b8a6' }
           ];
           segs.forEach(s => {
-            const sh = (s.val / maxVal) * plotH;
+            const sh = (s.val / range) * plotH;
             if (sh > 0) {
               ctx.fillStyle = s.color;
               ctx.fillRect(cx + 0.5, yExp - sh, barW, sh);
@@ -2435,10 +3002,21 @@
           });
         }
 
+        // Net Cash Flow Line
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const cx = pad.left + i * slotW + slotW / 2;
+          const ny = yAt(rows[i].netCashFlow);
+          if (i === 0) ctx.moveTo(cx, ny); else ctx.lineTo(cx, ny);
+        }
+        ctx.stroke();
+
         ctx.fillStyle = '#94a3b8';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        const step = n > 40 ? 5 : 2;
+        const step = n > 35 ? 5 : 2;
         for (let i = 0; i < n; i += step) {
           ctx.fillText(`${rows[i].age}歲`, pad.left + i * slotW + slotW / 2, pad.top + plotH + 7);
         }
@@ -2515,7 +3093,7 @@
             const r = lastSimMain.rows[idx];
             showTooltip(e, `
               <div class="tt-title"><span>${r.age} 歲年度現金流</span><span class="c-amber">收支拆解</span></div>
-              <div class="tt-row"><span>稅後薪資</span><span class="c-emerald">${formatMoney(r.salary)}</span></div>
+              <div class="tt-row"><span>稅後年薪</span><span class="c-emerald">${formatMoney(r.salary)}</span></div>
               <div class="tt-row"><span>被動收益</span><span class="c-blue">${formatMoney(r.passive)}</span></div>
               <div class="tt-row" style="border-top:1px solid #334155; padding-top:3px;"><span>生活費</span><span class="c-rose">${formatMoney(r.living)}</span></div>
               <div class="tt-row"><span>房租支出</span><span class="c-purple">${formatMoney(r.rent)}</span></div>
@@ -2540,10 +3118,13 @@
 
       window.switchTab = function (tabName) {
         state.activeTab = tabName;
-        ['career', 'housing', 'stocks', 'children', 'car', 'expense'].forEach(t => {
+        ['current', 'career', 'housing', 'stocks', 'children', 'car', 'expense'].forEach(t => {
           const btn = document.getElementById(`tabBtn-${t}`);
           const panel = document.getElementById(`tabPanel-${t}`);
-          if (btn) btn.className = t === tabName ? 'tab-btn active' : 'tab-btn';
+          if (btn) {
+            const zeroCls = t === 'current' ? ' tab-zero' : '';
+            btn.className = t === tabName ? `tab-btn${zeroCls} active` : `tab-btn${zeroCls}`;
+          }
           if (panel) panel.className = t === tabName ? 'tab-panel active' : 'tab-panel';
         });
       };
@@ -2552,9 +3133,12 @@
         const p = PRESETS[key];
         if (!p) return;
         Object.assign(state, p);
-        ['regular', 'tech', 'fire', 'cashOnly'].forEach(k => {
+        ['regular', 'tech', 'fire', 'midlife', 'cashOnly'].forEach(k => {
           const b = document.getElementById(`preset-${k}`);
-          if (b) b.className = k === key ? 'btn active' : 'btn';
+          if (b) {
+            if (k === key) b.className = k === 'midlife' ? 'preset-btn active-amber' : 'preset-btn active';
+            else b.className = 'preset-btn';
+          }
         });
         enforceConstraints();
         updateAll();
@@ -2591,12 +3175,12 @@
 
       window.exportCSV = function () {
         if (!lastSimMain) return;
-        const headers = ['年齡', '稅後薪資(萬)', '被動收益(萬)', '生活費(萬)', '房租(萬)', '房貸本息(萬)', '育兒開銷(萬)', '買車支出(萬)', '當年淨現金流(萬)', '流動資產(萬)', '房產淨值(萬)', '總淨資產(萬)'];
+        const headers = ['年齡', '稅後年薪(萬)', '被動收益(萬)', '生活費(萬)', '房租房貸(萬)', '小孩(萬)', '買車(萬)', '當年淨現金流(萬)', '股票流動(萬)', '房產淨值(萬)', '總淨資產(萬)'];
         const lines = [headers.join(',')];
         lastSimMain.rows.forEach(r => {
           lines.push([
             r.age, r.salary.toFixed(1), r.passive.toFixed(1), r.living.toFixed(1),
-            r.rent.toFixed(1), r.mortgage.toFixed(1), r.child.toFixed(1), r.car.toFixed(1),
+            (r.rent + r.mortgage).toFixed(1), r.child.toFixed(1), r.car.toFixed(1),
             r.netCashFlow.toFixed(1), r.liquid.toFixed(1), r.houseEquity.toFixed(1), r.netWorth.toFixed(1)
           ].join(','));
         });
@@ -2604,7 +3188,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `life_financial_simulation_${state.realMode ? 'real' : 'nominal'}.csv`;
+        a.download = `life_financial_simulation_${state.startAge}to80_${state.realMode ? 'real' : 'nominal'}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2615,10 +3199,27 @@
         const container = document.getElementById('sidebarControls');
         if (!container) return;
 
+        const numMap = {
+          inputInitStocks: { key: 'initStocks', min: 0, max: 5000 },
+          inputInitCash: { key: 'initCash', min: -100, max: 2000 },
+          inputInitHouseVal: { key: 'initHouseVal', min: 0, max: 10000 },
+          inputInitMortgage: { key: 'initMortgage', min: 0, max: 5000 }
+        };
+
         const handleControlChange = e => {
           const el = e.target;
           if (!el || !el.id) return;
 
+          if (el.id in numMap) {
+            const cfg = numMap[el.id];
+            const val = parseFloat(el.value);
+            if (isFinite(val)) {
+              state[cfg.key] = Math.max(cfg.min, Math.min(cfg.max, val));
+              enforceConstraints();
+              updateAll();
+            }
+            return;
+          }
           if (el.id === 'monthlyExpenseSlider' || el.id === 'inputMonthlyExpense') {
             const mVal = parseFloat(el.value);
             if (isFinite(mVal) && mVal >= 0.5 && mVal <= 100) {
@@ -2643,7 +3244,7 @@
           } else if (el.type === 'range') {
             if (el.id in state) {
               state[el.id] = parseFloat(el.value);
-              enforceConstraints(el.id);
+              enforceConstraints();
               updateAll();
             }
           }
@@ -2651,24 +3252,311 @@
 
         container.addEventListener('input', handleControlChange);
         container.addEventListener('change', handleControlChange);
+      }
 
-        const expInput = document.getElementById('inputMonthlyExpense');
-        if (expInput) {
-          expInput.addEventListener('blur', () => {
-            let mVal = parseFloat(expInput.value);
-            if (!isFinite(mVal) || mVal < 0.5) mVal = 0.5;
-            if (mVal > 50) mVal = 50;
-            state.baseExpense = Math.round(mVal * 12 * 10) / 10;
-            expInput.value = (state.baseExpense / 12).toFixed(1);
-            updateAll();
+      // ================= Quick Onboarding Wizard Logic =================
+      const wizardState = {
+        step: 1,
+        housingType: 'future', // 'own' | 'future' | 'rent'
+        investType: 'index',   // 'cash' | 'conservative' | 'index' | 'aggressive'
+        childCount: 0,
+        childTier: 'normal',
+        carCount: 3,
+        carCost: 200
+      };
+
+      const STEP_TITLES = [
+        '',
+        '第 1 / 6 題：基本資料與職涯',
+        '第 2 / 6 題：目前金融資產',
+        '第 3 / 6 題：居住與房產狀態',
+        '第 4 / 6 題：投資理財習慣',
+        '第 5 / 6 題：小孩與買車計畫',
+        '第 6 / 6 題：日常開銷與確認'
+      ];
+
+      function updateWizardDynamicHints() {
+        const sal = parseFloat(document.getElementById('w_startSalary').value) || 0;
+        const cap2x = Math.min(1500, Math.max(100, Math.round(sal * 2)));
+        const hintEl = document.getElementById('wSalaryCapHint');
+        if (hintEl) {
+          hintEl.innerHTML = `💡 系統將自動套用年薪成長 5%、台灣累進所得稅，並將<strong>職涯年薪天花板自動設為目前年薪 × 2（${cap2x.toLocaleString()} 萬 / 年）</strong>，進入主儀表板後可再微調。`;
+        }
+
+        const startAge = parseInt(document.getElementById('w_startAge').value, 10) || 25;
+        const retireAge = parseInt(document.getElementById('w_retireAge').value, 10) || 60;
+        const stocks = parseFloat(document.getElementById('w_initStocks').value) || 0;
+        const cash = parseFloat(document.getElementById('w_initCash').value) || 0;
+        const mExp = parseFloat(document.getElementById('w_monthlyExpense').value) || 5.0;
+
+        let houseDesc = '';
+        if (wizardState.housingType === 'own') {
+          const hv = parseFloat(document.getElementById('w_initHouseVal').value) || 0;
+          const hm = parseFloat(document.getElementById('w_initMortgage').value) || 0;
+          houseDesc = `已經持有房地產（市價 ${hv}萬 / 剩貸 ${hm}萬，自動免付房租）`;
+        } else if (wizardState.housingType === 'future') {
+          const ba = parseInt(document.getElementById('w_buyAge').value, 10) || 32;
+          const hp = parseFloat(document.getElementById('w_housePrice').value) || 1500;
+          houseDesc = `預計 ${ba} 歲買房（今日房價基準 ${hp}萬）`;
+        } else {
+          const pr = parseFloat(document.getElementById('w_pureMonthlyRent').value) || 2.5;
+          houseDesc = `一輩子純租屋（月租 ${pr}萬，隨通膨調整）`;
+        }
+
+        const invMap = { cash: '不買股票 (純定存 1.5%)', conservative: '保守穩健 (5.0%)', index: '指數投資 (7.0%)', aggressive: '積極成長 (9.0%)' };
+        const sumEl = document.getElementById('wFinalSummary');
+        if (sumEl) {
+          sumEl.innerHTML =
+            `<strong>📋 即將套用至主儀表板的參數摘要：</strong><br>` +
+            `• 起點與職涯：<strong>${startAge} 歲</strong>起算 → <strong>${retireAge} 歲</strong>退休｜目前年薪 <strong>${sal} 萬</strong>（天花板自動 2 倍：<strong>${cap2x} 萬</strong>）<br>` +
+            `• 現有金融資產：股票 <strong>${stocks} 萬</strong> ＋ 現金/定存 <strong>${cash} 萬</strong><br>` +
+            `• 居住與投資：${houseDesc}｜${invMap[wizardState.investType]}<br>` +
+            `• 人生開銷：小孩 <strong>${wizardState.childCount} 位</strong>｜換車 <strong>${wizardState.carCount} 次</strong>｜基礎生活費 <strong>${mExp.toFixed(1)} 萬/月</strong>`;
+        }
+      }
+
+      function renderWizardStep() {
+        const s = wizardState.step;
+        document.getElementById('wStepLabel').textContent = STEP_TITLES[s];
+        const pct = Math.round((s / 6) * 100);
+        document.getElementById('wStepPct').textContent = `${pct}%`;
+        document.getElementById('wProgressFill').style.width = `${pct}%`;
+
+        for (let i = 1; i <= 6; i++) {
+          const stepEl = document.getElementById(`wStep-${i}`);
+          const dotEl = document.getElementById(`wDot-${i}`);
+          if (stepEl) stepEl.className = i === s ? 'wizard-step active' : 'wizard-step';
+          if (dotEl) {
+            if (i === s) dotEl.className = 'wizard-dot-btn active';
+            else if (i < s) dotEl.className = 'wizard-dot-btn done';
+            else dotEl.className = 'wizard-dot-btn';
+          }
+        }
+
+        document.getElementById('wBtnPrev').style.visibility = s > 1 ? 'visible' : 'hidden';
+        document.getElementById('wBtnNext').style.display = s < 6 ? 'inline-block' : 'none';
+        document.getElementById('wBtnFinish').style.display = s === 6 ? 'inline-block' : 'none';
+
+        updateWizardDynamicHints();
+      }
+
+      function syncWizardFromState() {
+        document.getElementById('w_startAge').value = state.startAge;
+        document.getElementById('w_startSalary').value = state.startSalary;
+        document.getElementById('w_retireAge').value = state.retireAge;
+        document.getElementById('w_initStocks').value = state.initStocks;
+        document.getElementById('w_initCash').value = state.initCash;
+        document.getElementById('w_initHouseVal').value = state.initHouseVal > 0 ? state.initHouseVal : 1800;
+        document.getElementById('w_initMortgage').value = state.initHouseVal > 0 ? state.initMortgage : 900;
+        document.getElementById('w_initMortgageYears').value = state.initHouseVal > 0 ? state.initMortgageYears : 20;
+        document.getElementById('w_initHouseAge').value = state.initHouseAge;
+        document.getElementById('w_buyAge').value = state.buyAge;
+        document.getElementById('w_housePrice').value = state.housePrice;
+        document.getElementById('w_preMonthlyRent').value = state.preMonthlyRent;
+        document.getElementById('w_pureMonthlyRent').value = state.pureMonthlyRent;
+        document.getElementById('w_firstChildAge').value = state.firstChildAge;
+        document.getElementById('w_monthlyExpense').value = (state.baseExpense / 12).toFixed(1);
+
+        if (state.initHouseVal > 0) wizardSetHousing('own');
+        else if (state.housingMode === 'rent') wizardSetHousing('rent');
+        else wizardSetHousing('future');
+
+        if (!state.stockEnabled) wizardSetInvest('cash');
+        else if (state.stockReturn <= 5.5) wizardSetInvest('conservative');
+        else if (state.stockReturn >= 8.5) wizardSetInvest('aggressive');
+        else wizardSetInvest('index');
+
+        wizardSetChildCount(state.childCount);
+        wizardSetChildTier(state.childTier);
+        wizardSetCarCount(state.carCount);
+        wizardSetCarCost(state.carCost);
+      }
+
+      window.openWizard = function () {
+        syncWizardFromState();
+        wizardState.step = 1;
+        renderWizardStep();
+        document.getElementById('wizardOverlay').classList.remove('hidden');
+      };
+
+      window.closeWizard = function (shouldRedraw) {
+        document.getElementById('wizardOverlay').classList.add('hidden');
+        if (shouldRedraw !== false) {
+          requestAnimationFrame(() => {
+            if (state.stageView === 'charts') {
+              drawNetWorthChart();
+              drawCashFlowChart();
+            }
           });
         }
+      };
+
+      window.wizardGoStep = function (step) {
+        wizardState.step = Math.max(1, Math.min(6, step));
+        renderWizardStep();
+      };
+      window.wizardNext = function () { if (wizardState.step < 6) { wizardState.step++; renderWizardStep(); } };
+      window.wizardPrev = function () { if (wizardState.step > 1) { wizardState.step--; renderWizardStep(); } };
+
+      window.wizardSetRetire = function (age) {
+        document.getElementById('w_retireAge').value = age;
+        [55, 60, 65].forEach(a => {
+          const b = document.getElementById(`wRetire${a}`);
+          if (b) b.className = a === age ? 'btn active-amber' : 'btn';
+        });
+        updateWizardDynamicHints();
+      };
+
+      window.wizardSetHousing = function (type) {
+        wizardState.housingType = type;
+        ['own', 'future', 'rent'].forEach(t => {
+          const opt = document.getElementById(`wHouseOpt-${t}`);
+          const br = document.getElementById(`wBranch-${t}`);
+          if (opt) opt.className = t === type ? 'w-choice-card selected' : 'w-choice-card';
+          if (br) br.style.display = t === type ? 'flex' : 'none';
+        });
+        updateWizardDynamicHints();
+      };
+
+      window.wizardSetInvest = function (type) {
+        wizardState.investType = type;
+        ['cash', 'conservative', 'index', 'aggressive'].forEach(t => {
+          const opt = document.getElementById(`wInv-${t}`);
+          if (opt) opt.className = t === type ? 'w-choice-card selected' : 'w-choice-card';
+        });
+        updateWizardDynamicHints();
+      };
+
+      window.wizardSetChildCount = function (cnt) {
+        wizardState.childCount = cnt;
+        [0, 1, 2, 3].forEach(c => {
+          const b = document.getElementById(`wChild-${c}`);
+          if (b) b.className = c === cnt ? 'btn active' : 'btn';
+        });
+        document.getElementById('wChildSub').style.display = cnt > 0 ? 'flex' : 'none';
+        updateWizardDynamicHints();
+      };
+
+      window.wizardSetChildTier = function (tier) {
+        wizardState.childTier = tier;
+        ['frugal', 'normal', 'rich'].forEach(t => {
+          const b = document.getElementById(`wTier-${t}`);
+          if (b) b.className = t === tier ? 'btn active' : 'btn';
+        });
+        updateWizardDynamicHints();
+      };
+
+      window.wizardSetCarCount = function (cnt) {
+        wizardState.carCount = cnt;
+        [0, 1, 2, 3].forEach(c => {
+          const b = document.getElementById(`wCar-${c}`);
+          if (b) b.className = c === cnt ? 'btn active-teal' : 'btn';
+        });
+        document.getElementById('wCarSub').style.display = cnt > 0 ? 'flex' : 'none';
+        updateWizardDynamicHints();
+      };
+
+      window.wizardSetCarCost = function (cost) {
+        wizardState.carCost = cost;
+        [180, 200, 300].forEach(c => {
+          const b = document.getElementById(`wCarCost-${c}`);
+          if (b) b.className = c === cost ? 'btn active-teal' : 'btn';
+        });
+        updateWizardDynamicHints();
+      };
+
+      window.wizardSetMonthlyExp = function (mVal) {
+        document.getElementById('w_monthlyExpense').value = mVal.toFixed(1);
+        [3, 5, 8].forEach(v => {
+          const b = document.getElementById(`wExp-${v}`);
+          if (b) b.className = Math.abs(v - mVal) < 0.05 ? 'btn active-rose' : 'btn';
+        });
+        updateWizardDynamicHints();
+      };
+
+      window.applyWizardAndEnter = function () {
+        const readNum = (id, def, min, max) => {
+          const v = parseFloat(document.getElementById(id).value);
+          return isFinite(v) ? Math.max(min, Math.min(max, v)) : def;
+        };
+
+        state.startAge = Math.round(readNum('w_startAge', 25, 20, 65));
+        state.startSalary = Math.round(readNum('w_startSalary', 140, 30, 600));
+        state.salaryGrowth = 5.0;
+        // 職涯年薪天花板自動設為目前年薪 × 2
+        state.salaryCap = Math.min(1500, Math.max(100, Math.round(state.startSalary * 2)));
+        state.retireAge = Math.round(readNum('w_retireAge', 60, 35, 75));
+
+        state.initStocks = Math.round(readNum('w_initStocks', 0, 0, 5000));
+        state.initCash = Math.round(readNum('w_initCash', 0, -100, 2000));
+
+        if (wizardState.housingType === 'own') {
+          state.initHouseVal = Math.round(readNum('w_initHouseVal', 1800, 100, 10000));
+          state.initMortgage = Math.round(readNum('w_initMortgage', 900, 0, 5000));
+          state.initMortgageYears = Math.round(readNum('w_initMortgageYears', 20, 0, 40));
+          state.initHouseAge = Math.round(readNum('w_initHouseAge', 8, 0, 50));
+          state.housingMode = 'mortgage';
+        } else if (wizardState.housingType === 'future') {
+          state.initHouseVal = 0;
+          state.initMortgage = 0;
+          state.initMortgageYears = 0;
+          state.housingMode = 'mortgage';
+          state.buyAge = Math.round(readNum('w_buyAge', 32, 20, 65));
+          state.housePrice = Math.round(readNum('w_housePrice', 1500, 500, 6000));
+          state.preMonthlyRent = readNum('w_preMonthlyRent', 1.0, 0, 10);
+        } else {
+          state.initHouseVal = 0;
+          state.initMortgage = 0;
+          state.initMortgageYears = 0;
+          state.housingMode = 'rent';
+          state.pureMonthlyRent = readNum('w_pureMonthlyRent', 2.5, 0.5, 10);
+        }
+
+        if (wizardState.investType === 'cash') {
+          state.stockEnabled = false;
+        } else {
+          state.stockEnabled = true;
+          if (wizardState.investType === 'conservative') state.stockReturn = 5.0;
+          else if (wizardState.investType === 'aggressive') state.stockReturn = 9.0;
+          else state.stockReturn = 7.0;
+        }
+
+        state.childCount = wizardState.childCount;
+        state.childTier = wizardState.childTier;
+        state.childEdu = 24;
+        state.firstChildAge = Math.round(readNum('w_firstChildAge', 32, 20, 50));
+        state.childAnnualCost = CHILD_COST_MAP[state.childTier][state.childEdu];
+
+        state.carCount = wizardState.carCount;
+        state.carCost = wizardState.carCost;
+
+        const mExp = readNum('w_monthlyExpense', 5.0, 0.5, 50);
+        state.baseExpense = Math.round(mExp * 12 * 10) / 10;
+
+        // Clear preset active highlights since this is custom wizard data
+        ['regular', 'tech', 'fire', 'midlife', 'cashOnly'].forEach(k => {
+          const b = document.getElementById(`preset-${k}`);
+          if (b) b.className = 'preset-btn';
+        });
+
+        enforceConstraints();
+        updateAll();
+        closeWizard(true);
+      };
+
+      function bindWizardEvents() {
+        const overlay = document.getElementById('wizardOverlay');
+        if (!overlay) return;
+        overlay.addEventListener('input', updateWizardDynamicHints);
       }
 
       window.addEventListener('load', function () {
         bindSidebarEvents();
+        bindWizardEvents();
         attachCanvasEvents();
         updateAll();
+        syncWizardFromState();
+        renderWizardStep();
       });
 
       window.addEventListener('resize', function () {
